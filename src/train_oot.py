@@ -5,7 +5,7 @@ import duckdb
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
-from matplotlib.dates import AutoDateLocator, DateFormatter
+from matplotlib.dates import DateFormatter
 from matplotlib.figure import Figure
 from matplotlib.patches import Patch
 from matplotlib.ticker import PercentFormatter
@@ -48,36 +48,49 @@ def evaluate(y: pd.Series, scores: np.ndarray) -> dict:
 
 
 def plot_spikes(daily, reports):
-    fig = Figure(figsize=(11, 5.4), layout="constrained")
+    fig = Figure(figsize=(11, 5.4))
+    fig.subplots_adjust(left=.08, right=.92, bottom=.12, top=.72)
     ax = fig.subplots()
     right = ax.twinx()
-    blue, red, ink = "#237e83", "#c24d28", "#193856"
+    blue, red, ink = "#659fc4", "#c64b00", "#102e49"
     dates = daily.txn_date
+    spikes = daily[daily.is_anomaly_spike]
+    peak = (spikes if not spikes.empty else daily).nlargest(1, "fraud_rate").iloc[0]
+    fig.text(.02, .94, "Global score stability can hide local fraud spikes",
+             color=ink, fontsize=17, weight="bold")
+    fig.text(.02, .86, f"{peak.txn_date:%Y-%m-%d}     /     Fraud rate {peak.fraud_rate:.2%}"
+             f"     /     Trailing 3-day PSI {peak.psi:.5f}     /     Review threshold 0.10",
+             fontsize=12, color=ink)
+    ax.axvspan(peak.txn_date - pd.Timedelta(hours=12), peak.txn_date + pd.Timedelta(hours=12),
+               color="#fff0d6")
     ax.bar(dates, daily.fraud_rate, color=np.where(daily.is_anomaly_spike, red, blue), width=.68)
-    line, = right.plot(dates, daily.psi, "--o", color=ink, ms=4, lw=2, label="Trailing 3-day PSI")
+    line, = right.plot(dates, daily.psi, "--o", color=ink, ms=6, lw=2,
+                       markeredgecolor="white", label="Trailing 3-day PSI")
+    right.scatter(peak.txn_date, peak.psi, s=88, c=ink, edgecolors="white", lw=1.6, zorder=5)
     for level in (.10, .25):
-        right.axhline(level, ls=":", color=ink, alpha=.55)
-    right.set_ylim(0, max(.30, daily.psi.max() * 1.24))
-    right.set_ylabel("Score PSI vs train", color=ink)
-    ax.set_ylim(0, daily.fraud_rate.max() * 1.28)
+        right.axhline(level, ls=":", color=ink, alpha=.65)
+    # Keep both zero baselines aligned with room for markers at near-zero PSI.
+    psi_top = max(.30, daily.psi.max() * 1.24)
+    rate_top = max(.01, daily.fraud_rate.max() * 1.15)
+    right.set_ylim(-.04 * psi_top, psi_top)
+    right.set_ylabel("Score PSI vs. training", color=ink)
+    ax.set_ylim(-.04 * rate_top, rate_top)
     ax.set_ylabel("Daily fraud rate")
     ax.set_xlim(dates.min() - pd.Timedelta(hours=14), dates.max() + pd.Timedelta(hours=14))
     ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
-    ax.xaxis.set_major_locator(AutoDateLocator(minticks=5, maxticks=10))
-    ax.xaxis.set_major_formatter(DateFormatter("%b %d"))
-    for row in daily[daily.is_anomaly_spike].itertuples():
-        ax.annotate(row.txn_date.strftime("%m/%d"), (row.txn_date, row.fraud_rate),
-                    xytext=(0, 5), textcoords="offset points", ha="center",
-                    fontsize=9, color=red, rotation=90 if len(daily) > 20 else 0)
-    fig.suptitle("Stable global scores can hide local fraud spikes", x=.01,
-                 ha="left", color=ink, fontsize=16, weight="bold")
-    ax.legend(handles=[Patch(color=blue), Patch(color=red), line,
-                       right.lines[1]], labels=["Daily fraud rate", "Spike day", "Trailing 3-day PSI",
-                                                "PSI references: 0.10 / 0.25"],
-              loc="lower left", bbox_to_anchor=(0, 1), ncol=4, frameon=False)
+    stride = max(1, int(np.ceil(len(dates) / 14)))
+    offset = dates.tolist().index(peak.txn_date) % stride
+    ax.set_xticks(dates.iloc[offset::stride])
+    ax.xaxis.set_major_formatter(DateFormatter("%m/%d"))
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#dde5ed", lw=.7)
+    fig.legend([Patch(color=blue), Patch(color=red), line, right.lines[1]],
+               ["Daily fraud rate", "Alert day", "Trailing 3-day PSI", "PSI: 0.10 / 0.25"],
+               loc="lower left", bbox_to_anchor=(.01, .735), ncol=4, frameon=False)
     for axis in (ax, right):
-        axis.spines["top"].set_visible(False)
-    fig.savefig(reports / "psi_vs_daily_spike.png", dpi=200)
+        axis.spines[:].set_visible(False)
+        axis.tick_params(length=0, pad=7, colors=ink)
+    fig.savefig(reports / "psi_vs_daily_spike.png", dpi=300, bbox_inches="tight", pad_inches=.18)
 
 
 def psi_monitor(reference, scores, timestamps, daily, reports: Path) -> dict:
@@ -99,22 +112,28 @@ def psi_monitor(reference, scores, timestamps, daily, reports: Path) -> dict:
     daily["psi"] = [psi(series[(series.index >= day - pd.Timedelta(days=2)) &
                                (series.index < day + pd.Timedelta(days=1))]) for day in daily.txn_date]
     plot_spikes(daily, reports)
-    fig = Figure(figsize=(9, 4.4), layout="constrained")
+    fig = Figure(figsize=(10, 4.5), layout="constrained")
     ax = fig.subplots()
-    bars = ax.bar(pd.to_datetime(list(buckets)), list(buckets.values()), color="#237e83", width=2)
+    starts = pd.to_datetime(list(buckets))
+    values = list(buckets.values())
+    bars = ax.bar(starts, values, color="#0072b2", width=1.95)
+    bars[int(np.argmax(values))].set_color("#163956")
+    ax.set_xticks(starts[::int(np.ceil(len(buckets) / 10))])
     if len(buckets) <= 12:
-        ax.set_xticks(pd.to_datetime(list(buckets)))
-        ax.bar_label(bars, fmt="%.4f", padding=4, color="#193856")
-    else:
-        ax.xaxis.set_major_locator(AutoDateLocator(maxticks=10))
-    ax.xaxis.set_major_formatter(DateFormatter("%b %d"))
-    ax.set_ylim(0, max(.11, max(buckets.values()) * 1.25))
-    ax.axhline(.10, ls="--", color="#c24d28", label="Review: 0.10")
-    ax.set(xlabel="Start of each non-overlapping 3-day OOT bucket", ylabel="Population Stability Index")
-    ax.set_title("Score drift relative to training", loc="left", weight="bold", pad=16)
-    ax.spines[["top", "right"]].set_visible(False)
+        ax.bar_label(bars, fmt="%.5f", padding=5, color="#102e49", fontsize=9,
+                     bbox=dict(facecolor="white", edgecolor="none", pad=1))
+    ax.xaxis.set_major_formatter(DateFormatter("%m/%d"))
+    ax.set_ylim(0, max(.115, max(values) * 1.25))
+    ax.axhline(.10, ls="--", color="#bd4900", label="Review threshold: 0.10")
+    ax.set(xlabel="Out-of-time window start (non-overlapping, 3 days)", ylabel="Population stability index")
+    ax.set_title("Score drift vs. training", loc="left", weight="bold", pad=16,
+                 color="#102e49", fontsize=16)
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0, pad=7)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color="#dde5ed", lw=.7)
     ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1, 1))
-    fig.savefig(reports / "psi_monitor.png", dpi=200)
+    fig.savefig(reports / "psi_monitor.png", dpi=300, bbox_inches="tight", pad_inches=.18)
     return {"cuts": cuts.tolist(), "reference": expected.tolist(), "buckets": buckets,
             "rolling_3d": dict(zip(daily.txn_date.dt.strftime("%Y-%m-%d"), daily.psi))}
 

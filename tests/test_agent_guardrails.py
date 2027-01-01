@@ -81,6 +81,23 @@ def test_incremental_cashflow_with_fractional_amounts():
         assert result["meets_approval_floor"] is False
 
 
+def test_incident_excludes_disjoint_alerts_and_handles_fraud_only_days():
+    with duckdb.connect() as db:
+        db.execute("""
+            CREATE TABLE ads_risk_daily_monitor AS
+                SELECT DATE '2025-02-01' + i::INT AS txn_date, i!=2 AS is_anomaly_spike
+                FROM range(4) t(i);
+            CREATE TABLE oot_scored AS
+                SELECT txn_date AS txn_ts, 'C' AS ProductCD, 0.1 AS score, 50 AS TransactionAmt,
+                       (txn_date < DATE '2025-02-03')::INT AS isFraud FROM ads_risk_daily_monitor
+        """)
+        result = RiskTools(db, .8).backtest_policy_rule("ProductCD='C'", incident_date="2025-02-02")
+        assert result["incident_window"] == ["2025-02-01", "2025-02-02"]
+        assert result["incident"]["precision"] == 1
+        assert result["outside"]["fp_cnt"] == 2
+        assert result["outside"]["expected_incremental_net_savings"] == -3
+
+
 @pytest.mark.parametrize("args", [("not-a-day", 3, 1), ("2025-03-24", 32, 1), ("2025-03-24", 1, 31)])
 def test_ring_tool_bounds(tools, args):
     with pytest.raises(ValueError):

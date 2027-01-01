@@ -1,0 +1,1695 @@
+{
+  "mode": "offline",
+  "t_block": 0.10387399728202745,
+  "t_stepup": 0.04774183226072854,
+  "friction": 0.12,
+  "min_delta": -0.005,
+  "evidence_registry": [
+    {
+      "arguments": {
+        "query": "SELECT txn_date, txn_cnt, fraud_cnt, fraud_rate, fraud_loss_amt,\n                    rolling_7d_fraud_rate_mean, rolling_7d_fraud_loss_amt_mean, fraud_rate_zscore\n             FROM ads_risk_daily_monitor WHERE is_anomaly_spike\n             ORDER BY fraud_loss_amt - rolling_7d_fraud_loss_amt_mean DESC, txn_date LIMIT 1"
+      },
+      "result": [
+        {
+          "fraud_cnt": 217,
+          "fraud_loss_amt": 19205.81,
+          "fraud_rate": 0.2016728624535316,
+          "fraud_rate_zscore": 14.932391995404645,
+          "rolling_7d_fraud_loss_amt_mean": 4902.751428571429,
+          "rolling_7d_fraud_rate_mean": 0.026461109079736683,
+          "txn_cnt": 1076,
+          "txn_date": "2025-03-24"
+        }
+      ],
+      "tool": "run_readonly_sql"
+    },
+    {
+      "arguments": {
+        "target_date": "2025-03-24"
+      },
+      "result": [
+        {
+          "baseline_loss": 719.9371428571429,
+          "baseline_rate": 0.02,
+          "category": "C",
+          "contribution_pct": 108.29664704082774,
+          "dim": "ProductCD",
+          "loss": 16209.67,
+          "loss_delta": 15489.732857142857,
+          "rate": 0.547550432276657,
+          "rate_lift": 27.37752161383285
+        },
+        {
+          "baseline_loss": 2358.4157142857143,
+          "baseline_rate": 0.019441069258809233,
+          "category": "visa",
+          "contribution_pct": 96.93964557630581,
+          "dim": "card4",
+          "loss": 16223.75,
+          "loss_delta": 13865.334285714285,
+          "rate": 0.2876923076923077,
+          "rate_lift": 14.798173076923078
+        },
+        {
+          "baseline_loss": 2624.7014285714286,
+          "baseline_rate": 0.02538236251220306,
+          "category": "mobile",
+          "contribution_pct": 91.33003620304589,
+          "dim": "DeviceType",
+          "loss": 15687.69,
+          "loss_delta": 13062.988571428572,
+          "rate": 0.3086816720257235,
+          "rate_lift": 12.161266386346773
+        },
+        {
+          "baseline_loss": 933.0842857142858,
+          "baseline_rate": 0.02786144578313253,
+          "category": "100-300",
+          "contribution_pct": 65.91083765200669,
+          "dim": "amt_bucket",
+          "loss": 10360.35,
+          "loss_delta": 9427.265714285715,
+          "rate": 0.2883895131086142,
+          "rate_lift": 10.350845227249721
+        },
+        {
+          "baseline_loss": 3159.2985714285714,
+          "baseline_rate": 0.02305699481865285,
+          "category": "debit",
+          "contribution_pct": 58.42464663651861,
+          "dim": "card6",
+          "loss": 11515.81,
+          "loss_delta": 8356.511428571428,
+          "rate": 0.17719568567026195,
+          "rate_lift": 7.685116254912484
+        },
+        {
+          "baseline_loss": 620.7614285714286,
+          "baseline_rate": 0.020128599384959464,
+          "category": "25-100",
+          "contribution_pct": 43.64142494597308,
+          "dim": "amt_bucket",
+          "loss": 6862.82,
+          "loss_delta": 6242.058571428571,
+          "rate": 0.18719211822660098,
+          "rate_lift": 9.299808429118773
+        },
+        {
+          "baseline_loss": 1743.452857142857,
+          "baseline_rate": 0.0320786997433704,
+          "category": "credit",
+          "contribution_pct": 41.575353363481405,
+          "dim": "card6",
+          "loss": 7690.0,
+          "loss_delta": 5946.547142857143,
+          "rate": 0.2388758782201405,
+          "rate_lift": 7.44655737704918
+        },
+        {
+          "baseline_loss": 2278.05,
+          "baseline_rate": 0.02752,
+          "category": "desktop",
+          "contribution_pct": 8.669963796954116,
+          "dim": "DeviceType",
+          "loss": 3518.12,
+          "loss_delta": 1240.0699999999997,
+          "rate": 0.05506607929515418,
+          "rate_lift": 2.000947648806475
+        },
+        {
+          "baseline_loss": 227.51,
+          "baseline_rate": 0.016826923076923076,
+          "category": "discover",
+          "contribution_pct": 7.8129443043201245,
+          "dim": "card4",
+          "loss": 1345.0,
+          "loss_delta": 1117.49,
+          "rate": 0.0375,
+          "rate_lift": 2.2285714285714286
+        },
+        {
+          "baseline_loss": 52.89857142857143,
+          "baseline_rate": 0.022143489813994686,
+          "category": "0-25",
+          "contribution_pct": 2.111726153277306,
+          "dim": "amt_bucket",
+          "loss": 354.94,
+          "loss_delta": 302.0414285714286,
+          "rate": 0.13186813186813187,
+          "rate_lift": 5.955164835164835
+        },
+        {
+          "baseline_loss": 351.5,
+          "baseline_rate": 0.027597402597402596,
+          "category": "H",
+          "contribution_pct": 1.0625000187272635,
+          "dim": "ProductCD",
+          "loss": 503.47,
+          "loss_delta": 151.97000000000003,
+          "rate": 0.04081632653061224,
+          "rate_lift": 1.4789915966386553
+        },
+        {
+          "baseline_loss": 2556.4900000000002,
+          "baseline_rate": 0.028189479802383028,
+          "category": "W",
+          "contribution_pct": -1.1450697707912838,
+          "dim": "ProductCD",
+          "loss": 2392.71,
+          "loss_delta": -163.7800000000002,
+          "rate": 0.03917525773195876,
+          "rate_lift": 1.3897119778935063
+        },
+        {
+          "baseline_loss": 429.7342857142857,
+          "baseline_rate": 0.012779552715654952,
+          "category": "american express",
+          "contribution_pct": -1.9928205166107829,
+          "dim": "card4",
+          "loss": 144.7,
+          "loss_delta": -285.0342857142857,
+          "rate": 0.020833333333333332,
+          "rate_lift": 1.6302083333333333
+        },
+        {
+          "baseline_loss": 1887.0914285714284,
+          "baseline_rate": 0.04088194763435921,
+          "category": "mastercard",
+          "contribution_pct": -2.759769364015149,
+          "dim": "card4",
+          "loss": 1492.36,
+          "loss_delta": -394.7314285714285,
+          "rate": 0.087248322147651,
+          "rate_lift": 2.134152778825126
+        },
+        {
+          "baseline_loss": 619.157142857143,
+          "baseline_rate": 0.025157232704402517,
+          "category": "R",
+          "contribution_pct": -3.6517863661728303,
+          "dim": "ProductCD",
+          "loss": 96.84,
+          "loss_delta": -522.3171428571429,
+          "rate": 0.034482758620689655,
+          "rate_lift": 1.3706896551724137
+        },
+        {
+          "baseline_loss": 655.6671428571428,
+          "baseline_rate": 0.027722772277227723,
+          "category": "S",
+          "contribution_pct": -4.562290922590883,
+          "dim": "ProductCD",
+          "loss": 3.12,
+          "loss_delta": -652.5471428571428,
+          "rate": 0.01694915254237288,
+          "rate_lift": 0.6113801452784503
+        },
+        {
+          "baseline_loss": 3296.0071428571428,
+          "baseline_rate": 0.18292682926829268,
+          "category": "300+",
+          "contribution_pct": -11.663988751257095,
+          "dim": "amt_bucket",
+          "loss": 1627.7,
+          "loss_delta": -1668.3071428571427,
+          "rate": 0.1111111111111111,
+          "rate_lift": 0.6074074074074074
+        }
+      ],
+      "tool": "dimension_attribution"
+    },
+    {
+      "arguments": {
+        "target_date": "2025-03-24"
+      },
+      "result": [
+        {
+          "cards": 5,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_476",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 1292.27,
+          "peak_cards_24h": 5,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 2,
+          "trail": [
+            {
+              "amount": 147.45,
+              "card": 8525,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3031473,
+              "ts": "2025-03-24T10:00:28"
+            },
+            {
+              "amount": 54.01,
+              "card": 8525,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3047594,
+              "ts": "2025-03-24T10:01:38"
+            },
+            {
+              "amount": 134.94,
+              "card": 8538,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2999123,
+              "ts": "2025-03-24T10:03:45"
+            },
+            {
+              "amount": 32.33,
+              "card": 8522,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3048291,
+              "ts": "2025-03-24T10:05:25"
+            },
+            {
+              "amount": 67.41,
+              "card": 8538,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3001061,
+              "ts": "2025-03-24T10:06:45"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 5,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_306",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 1257.36,
+          "peak_cards_24h": 5,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 3,
+          "trail": [
+            {
+              "amount": 32.27,
+              "card": 5126,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3044690,
+              "ts": "2025-03-24T10:00:36"
+            },
+            {
+              "amount": 71.39,
+              "card": 5120,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2999840,
+              "ts": "2025-03-24T10:01:41"
+            },
+            {
+              "amount": 125.48,
+              "card": 5126,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3064345,
+              "ts": "2025-03-24T10:03:43"
+            },
+            {
+              "amount": 128.86,
+              "card": 5126,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2987222,
+              "ts": "2025-03-24T10:04:59"
+            },
+            {
+              "amount": 39.14,
+              "card": 5137,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3053132,
+              "ts": "2025-03-24T10:06:12"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 5,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_435",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 1184.35,
+          "peak_cards_24h": 5,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 3,
+          "trail": [
+            {
+              "amount": 139.5,
+              "card": 7700,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3010589,
+              "ts": "2025-03-24T10:00:05"
+            },
+            {
+              "amount": 145.84,
+              "card": 7700,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3066545,
+              "ts": "2025-03-24T10:02:26"
+            },
+            {
+              "amount": 114.1,
+              "card": 7715,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3040399,
+              "ts": "2025-03-24T10:03:37"
+            },
+            {
+              "amount": 118.56,
+              "card": 7701,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3035818,
+              "ts": "2025-03-24T10:05:07"
+            },
+            {
+              "amount": 93.34,
+              "card": 7715,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3011585,
+              "ts": "2025-03-24T10:06:12"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 7,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_531",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 1146.84,
+          "peak_cards_24h": 7,
+          "peak_devs_7d": 1,
+          "peak_uid_1h": 2,
+          "trail": [
+            {
+              "amount": 151.3,
+              "card": 9624,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3034580,
+              "ts": "2025-03-24T10:00:59"
+            },
+            {
+              "amount": 152.67,
+              "card": 9623,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3022892,
+              "ts": "2025-03-24T10:02:10"
+            },
+            {
+              "amount": 97.18,
+              "card": 9634,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3021708,
+              "ts": "2025-03-24T10:03:01"
+            },
+            {
+              "amount": 89.91,
+              "card": 9632,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3001836,
+              "ts": "2025-03-24T10:05:27"
+            },
+            {
+              "amount": 34.3,
+              "card": 9633,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2988356,
+              "ts": "2025-03-24T10:06:57"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 10,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_354",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 1080.93,
+          "peak_cards_24h": 9,
+          "peak_devs_7d": 1,
+          "peak_uid_1h": 1,
+          "trail": [
+            {
+              "amount": 94.64,
+              "card": 6097,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3062365,
+              "ts": "2025-03-24T10:00:06"
+            },
+            {
+              "amount": 36.92,
+              "card": 6091,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3015737,
+              "ts": "2025-03-24T10:02:04"
+            },
+            {
+              "amount": 53.77,
+              "card": 6089,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3007230,
+              "ts": "2025-03-24T10:03:54"
+            },
+            {
+              "amount": 59.41,
+              "card": 6091,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3015690,
+              "ts": "2025-03-24T10:04:37"
+            },
+            {
+              "amount": 80.89,
+              "card": 6088,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3003073,
+              "ts": "2025-03-24T10:06:29"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 7,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_359",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 1062.92,
+          "peak_cards_24h": 7,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 2,
+          "trail": [
+            {
+              "amount": 141.08,
+              "card": 6186,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3048227,
+              "ts": "2025-03-24T10:00:18"
+            },
+            {
+              "amount": 86.54,
+              "card": 6199,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3042582,
+              "ts": "2025-03-24T10:02:17"
+            },
+            {
+              "amount": 26.91,
+              "card": 6199,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3024243,
+              "ts": "2025-03-24T10:03:12"
+            },
+            {
+              "amount": 30.06,
+              "card": 6191,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2996950,
+              "ts": "2025-03-24T10:04:42"
+            },
+            {
+              "amount": 119.38,
+              "card": 6194,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3053839,
+              "ts": "2025-03-24T10:06:14"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 7,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_175",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 1005.37,
+          "peak_cards_24h": 6,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 2,
+          "trail": [
+            {
+              "amount": 73.79,
+              "card": 2500,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2999622,
+              "ts": "2025-03-24T10:00:42"
+            },
+            {
+              "amount": 39.68,
+              "card": 2518,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2991038,
+              "ts": "2025-03-24T10:01:37"
+            },
+            {
+              "amount": 119.15,
+              "card": 2501,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3026239,
+              "ts": "2025-03-24T10:03:36"
+            },
+            {
+              "amount": 114.3,
+              "card": 2505,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3053613,
+              "ts": "2025-03-24T10:05:16"
+            },
+            {
+              "amount": 153.63,
+              "card": 2506,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2988095,
+              "ts": "2025-03-24T10:06:23"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 8,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_169",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 996.76,
+          "peak_cards_24h": 7,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 1,
+          "trail": [
+            {
+              "amount": 153.12,
+              "card": 2397,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2989679,
+              "ts": "2025-03-24T10:00:06"
+            },
+            {
+              "amount": 82.87,
+              "card": 2380,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3001034,
+              "ts": "2025-03-24T10:01:42"
+            },
+            {
+              "amount": 57.73,
+              "card": 2398,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3055955,
+              "ts": "2025-03-24T10:03:36"
+            },
+            {
+              "amount": 47.78,
+              "card": 2382,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2990561,
+              "ts": "2025-03-24T10:05:24"
+            },
+            {
+              "amount": 93.5,
+              "card": 2398,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3010422,
+              "ts": "2025-03-24T10:06:25"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 7,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_469",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 942.52,
+          "peak_cards_24h": 7,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 2,
+          "trail": [
+            {
+              "amount": 91.66,
+              "card": 8391,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3058481,
+              "ts": "2025-03-24T10:00:05"
+            },
+            {
+              "amount": 129.45,
+              "card": 8391,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3049953,
+              "ts": "2025-03-24T10:01:31"
+            },
+            {
+              "amount": 30.71,
+              "card": 8399,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3043950,
+              "ts": "2025-03-24T10:03:39"
+            },
+            {
+              "amount": 75.63,
+              "card": 8392,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3044019,
+              "ts": "2025-03-24T10:04:59"
+            },
+            {
+              "amount": 37.45,
+              "card": 8394,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3020339,
+              "ts": "2025-03-24T10:06:26"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 9,
+          "devices": 1,
+          "entity": "mobile_CloudPhone_Emulator_v2_296",
+          "fraud_cnt": 12,
+          "kind": "device_key",
+          "loss": 936.36,
+          "peak_cards_24h": 8,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 1,
+          "trail": [
+            {
+              "amount": 139.0,
+              "card": 4934,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3039860,
+              "ts": "2025-03-24T10:00:34"
+            },
+            {
+              "amount": 53.25,
+              "card": 4929,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3021995,
+              "ts": "2025-03-24T10:01:37"
+            },
+            {
+              "amount": 8.42,
+              "card": 4930,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3014157,
+              "ts": "2025-03-24T10:03:41"
+            },
+            {
+              "amount": 118.54,
+              "card": 4929,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3048905,
+              "ts": "2025-03-24T10:04:35"
+            },
+            {
+              "amount": 21.21,
+              "card": 4936,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3000559,
+              "ts": "2025-03-24T10:06:48"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "8556_477_yahoo.com",
+          "fraud_cnt": 12,
+          "kind": "uid",
+          "loss": 642.56,
+          "peak_cards_24h": 1,
+          "peak_devs_7d": 1,
+          "peak_uid_1h": 11,
+          "trail": [
+            {
+              "amount": 4.46,
+              "card": 8556,
+              "device": "MacOS",
+              "id": 3013652,
+              "ts": "2025-03-24T05:35:27"
+            },
+            {
+              "amount": 13.39,
+              "card": 8556,
+              "device": "MacOS",
+              "id": 2999879,
+              "ts": "2025-03-24T05:39:01"
+            },
+            {
+              "amount": 22.31,
+              "card": 8556,
+              "device": "MacOS",
+              "id": 3061611,
+              "ts": "2025-03-24T05:39:10"
+            },
+            {
+              "amount": 31.24,
+              "card": 8556,
+              "device": "MacOS",
+              "id": 3019989,
+              "ts": "2025-03-24T05:43:10"
+            },
+            {
+              "amount": 40.16,
+              "card": 8556,
+              "device": "MacOS",
+              "id": 2997127,
+              "ts": "2025-03-24T05:43:28"
+            }
+          ],
+          "txn_cnt": 12
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "4973_298_yahoo.com",
+          "fraud_cnt": 11,
+          "kind": "uid",
+          "loss": 378.05,
+          "peak_cards_24h": 2,
+          "peak_devs_7d": 1,
+          "peak_uid_1h": 10,
+          "trail": [
+            {
+              "amount": 3.12,
+              "card": 4973,
+              "device": "iOS Device",
+              "id": 2999954,
+              "ts": "2025-03-24T16:15:57"
+            },
+            {
+              "amount": 9.37,
+              "card": 4973,
+              "device": "iOS Device",
+              "id": 3025412,
+              "ts": "2025-03-24T16:19:19"
+            },
+            {
+              "amount": 15.62,
+              "card": 4973,
+              "device": "iOS Device",
+              "id": 3040591,
+              "ts": "2025-03-24T16:23:05"
+            },
+            {
+              "amount": 21.87,
+              "card": 4973,
+              "device": "iOS Device",
+              "id": 3050230,
+              "ts": "2025-03-24T16:42:40"
+            },
+            {
+              "amount": 28.12,
+              "card": 4973,
+              "device": "iOS Device",
+              "id": 3015463,
+              "ts": "2025-03-24T16:43:16"
+            }
+          ],
+          "txn_cnt": 11
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "5132_306_yahoo.com",
+          "fraud_cnt": 4,
+          "kind": "uid",
+          "loss": 471.14,
+          "peak_cards_24h": 4,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 3,
+          "trail": [
+            {
+              "amount": 104.59,
+              "card": 5132,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2992407,
+              "ts": "2025-03-24T10:08:04"
+            },
+            {
+              "amount": 120.81,
+              "card": 5132,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3026330,
+              "ts": "2025-03-24T10:09:32"
+            },
+            {
+              "amount": 147.54,
+              "card": 5132,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2992642,
+              "ts": "2025-03-24T10:12:43"
+            },
+            {
+              "amount": 98.2,
+              "card": 5132,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3000303,
+              "ts": "2025-03-24T10:14:08"
+            }
+          ],
+          "txn_cnt": 4
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "7701_435_yahoo.com",
+          "fraud_cnt": 4,
+          "kind": "uid",
+          "loss": 460.43,
+          "peak_cards_24h": 5,
+          "peak_devs_7d": 1,
+          "peak_uid_1h": 3,
+          "trail": [
+            {
+              "amount": 118.56,
+              "card": 7701,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3035818,
+              "ts": "2025-03-24T10:05:07"
+            },
+            {
+              "amount": 150.57,
+              "card": 7701,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3011947,
+              "ts": "2025-03-24T10:10:43"
+            },
+            {
+              "amount": 107.86,
+              "card": 7701,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3057403,
+              "ts": "2025-03-24T10:12:00"
+            },
+            {
+              "amount": 83.44,
+              "card": 7701,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3000242,
+              "ts": "2025-03-24T10:16:44"
+            }
+          ],
+          "txn_cnt": 4
+        },
+        {
+          "cards": 1,
+          "devices": 2,
+          "entity": "5126_306_hotmail.com",
+          "fraud_cnt": 4,
+          "kind": "uid",
+          "loss": 403.46,
+          "peak_cards_24h": 5,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 3,
+          "trail": [
+            {
+              "amount": 122.25,
+              "card": 5126,
+              "device": "Android/SM-G991",
+              "id": 3056150,
+              "ts": "2025-03-24T01:37:45"
+            },
+            {
+              "amount": 32.27,
+              "card": 5126,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3044690,
+              "ts": "2025-03-24T10:00:36"
+            },
+            {
+              "amount": 125.48,
+              "card": 5126,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3064345,
+              "ts": "2025-03-24T10:03:43"
+            },
+            {
+              "amount": 128.86,
+              "card": 5126,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2987222,
+              "ts": "2025-03-24T10:04:59"
+            },
+            {
+              "amount": 116.85,
+              "card": 5126,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3047664,
+              "ts": "2025-03-24T10:16:41"
+            }
+          ],
+          "txn_cnt": 5
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "1810_140_hotmail.com",
+          "fraud_cnt": 4,
+          "kind": "uid",
+          "loss": 357.65,
+          "peak_cards_24h": 8,
+          "peak_devs_7d": 1,
+          "peak_uid_1h": 3,
+          "trail": [
+            {
+              "amount": 72.25,
+              "card": 1810,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2998322,
+              "ts": "2025-03-24T10:01:37"
+            },
+            {
+              "amount": 75.79,
+              "card": 1810,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3041399,
+              "ts": "2025-03-24T10:05:11"
+            },
+            {
+              "amount": 125.54,
+              "card": 1810,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3059051,
+              "ts": "2025-03-24T10:10:58"
+            },
+            {
+              "amount": 84.07,
+              "card": 1810,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2997816,
+              "ts": "2025-03-24T10:17:27"
+            }
+          ],
+          "txn_cnt": 4
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "2107_155_hotmail.com",
+          "fraud_cnt": 4,
+          "kind": "uid",
+          "loss": 178.93,
+          "peak_cards_24h": 2,
+          "peak_devs_7d": 1,
+          "peak_uid_1h": 3,
+          "trail": [
+            {
+              "amount": 31.87,
+              "card": 2107,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3055356,
+              "ts": "2025-03-24T10:00:13"
+            },
+            {
+              "amount": 14.96,
+              "card": 2107,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2994800,
+              "ts": "2025-03-24T10:03:01"
+            },
+            {
+              "amount": 27.29,
+              "card": 2107,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3030470,
+              "ts": "2025-03-24T10:05:10"
+            },
+            {
+              "amount": 104.81,
+              "card": 2107,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2991308,
+              "ts": "2025-03-24T10:06:40"
+            }
+          ],
+          "txn_cnt": 4
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "8532_476_yahoo.com",
+          "fraud_cnt": 3,
+          "kind": "uid",
+          "loss": 428.98,
+          "peak_cards_24h": 5,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 2,
+          "trail": [
+            {
+              "amount": 129.38,
+              "card": 8532,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3061864,
+              "ts": "2025-03-24T10:07:52"
+            },
+            {
+              "amount": 149.41,
+              "card": 8532,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3018724,
+              "ts": "2025-03-24T10:12:58"
+            },
+            {
+              "amount": 150.19,
+              "card": 8532,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3064975,
+              "ts": "2025-03-24T10:17:27"
+            }
+          ],
+          "txn_cnt": 3
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "8391_469_icloud.com",
+          "fraud_cnt": 3,
+          "kind": "uid",
+          "loss": 359.97,
+          "peak_cards_24h": 5,
+          "peak_devs_7d": 2,
+          "peak_uid_1h": 2,
+          "trail": [
+            {
+              "amount": 91.66,
+              "card": 8391,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3058481,
+              "ts": "2025-03-24T10:00:05"
+            },
+            {
+              "amount": 129.45,
+              "card": 8391,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3049953,
+              "ts": "2025-03-24T10:01:31"
+            },
+            {
+              "amount": 138.86,
+              "card": 8391,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3029355,
+              "ts": "2025-03-24T10:11:06"
+            }
+          ],
+          "txn_cnt": 3
+        },
+        {
+          "cards": 1,
+          "devices": 1,
+          "entity": "6704_385_gmail.com",
+          "fraud_cnt": 3,
+          "kind": "uid",
+          "loss": 318.69,
+          "peak_cards_24h": 5,
+          "peak_devs_7d": 1,
+          "peak_uid_1h": 2,
+          "trail": [
+            {
+              "amount": 134.27,
+              "card": 6704,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3022836,
+              "ts": "2025-03-24T10:06:15"
+            },
+            {
+              "amount": 96.81,
+              "card": 6704,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 3062585,
+              "ts": "2025-03-24T10:08:03"
+            },
+            {
+              "amount": 87.61,
+              "card": 6704,
+              "device": "CloudPhone_Emulator_v2",
+              "id": 2999351,
+              "ts": "2025-03-24T10:12:18"
+            }
+          ],
+          "txn_cnt": 3
+        }
+      ],
+      "tool": "fetch_top_risk_entities"
+    },
+    {
+      "arguments": {
+        "query": "\n            SELECT ProductCD, card4, DeviceType, sum(txn_cnt) AS transactions,\n                   sum(fraud_cnt) AS frauds, sum(fraud_loss_amt) AS loss\n            FROM ads_risk_daily_slice WHERE txn_date = '2025-03-24'\n            GROUP BY ProductCD, card4, DeviceType\n            ORDER BY loss DESC, ProductCD, card4, DeviceType LIMIT 1"
+      },
+      "result": [
+        {
+          "DeviceType": "mobile",
+          "ProductCD": "C",
+          "card4": "visa",
+          "frauds": 180,
+          "loss": 15164.94,
+          "transactions": 230
+        }
+      ],
+      "tool": "run_readonly_sql"
+    },
+    {
+      "arguments": {
+        "target_date": "2025-03-24"
+      },
+      "result": {
+        "evaluation": {
+          "components": 43,
+          "coverage": 0.1528788881535407,
+          "fraud_recall": 0.9043062200956937,
+          "linked_fraud_rate": 0.8181818181818182,
+          "linked_frauds": 378,
+          "linked_txns": 462,
+          "population": 3022,
+          "population_frauds": 418,
+          "zero_fraud_components": 10
+        },
+        "link_hours": 6.0,
+        "max_fanout": 12,
+        "max_key_txns": 50,
+        "min_txns": 5,
+        "notice": "\u5171\u4eab\u952e\u4ec5\u7528\u4e8e\u5173\u8054\u8c03\u67e5\uff0c\u4e0d\u80fd\u8bc1\u660e\u540c\u4e00\u81ea\u7136\u4eba\u3001\u6cd5\u5f8b\u8eab\u4efd\u6216\u5171\u540c\u6b3a\u8bc8\u3002",
+        "rings": [
+          {
+            "avg_model_score": 0.08847151920509118,
+            "distinct_cards": 7,
+            "distinct_devices": 2,
+            "distinct_uids": 7,
+            "dominant_slice": "C / visa / mobile",
+            "fraud_cnt": 12,
+            "fraud_loss_amt": 1355.22,
+            "fraud_rate": 0.9230769230769231,
+            "ring_id": "R-2987228",
+            "sample_keys": {
+              "card1": [
+                8665,
+                8661,
+                8674
+              ],
+              "device_key": [
+                "mobile_CloudPhone_Emulator_v2_483",
+                "mobile_iOS Device_483"
+              ],
+              "email_addr": [
+                "483_icloud.com",
+                "483_gmail.com",
+                "483_outlook.com"
+              ],
+              "uid": [
+                "8665_483_outlook.com",
+                "8661_483_icloud.com",
+                "8674_483_gmail.com"
+              ]
+            },
+            "scored_cnt": 13,
+            "span_seconds": 7423,
+            "txn_cnt": 13
+          },
+          {
+            "avg_model_score": 0.07910034854329671,
+            "distinct_cards": 5,
+            "distinct_devices": 1,
+            "distinct_uids": 5,
+            "dominant_slice": "C / visa / mobile",
+            "fraud_cnt": 12,
+            "fraud_loss_amt": 1292.27,
+            "fraud_rate": 1.0,
+            "ring_id": "R-2999123",
+            "sample_keys": {
+              "card1": [
+                8538,
+                8522,
+                8532
+              ],
+              "device_key": [
+                "mobile_CloudPhone_Emulator_v2_476"
+              ],
+              "email_addr": [
+                "476_hotmail.com",
+                "476_outlook.com",
+                "476_yahoo.com"
+              ],
+              "uid": [
+                "8538_476_outlook.com",
+                "8522_476_hotmail.com",
+                "8532_476_yahoo.com"
+              ]
+            },
+            "scored_cnt": 12,
+            "span_seconds": 1019,
+            "txn_cnt": 12
+          },
+          {
+            "avg_model_score": 0.09197533447808019,
+            "distinct_cards": 5,
+            "distinct_devices": 2,
+            "distinct_uids": 5,
+            "dominant_slice": "C / visa / mobile",
+            "fraud_cnt": 12,
+            "fraud_loss_amt": 1257.36,
+            "fraud_rate": 0.8571428571428571,
+            "ring_id": "R-2987222",
+            "sample_keys": {
+              "card1": [
+                5126,
+                5132,
+                5120
+              ],
+              "device_key": [
+                "mobile_CloudPhone_Emulator_v2_306",
+                "desktop_Windows_306"
+              ],
+              "email_addr": [
+                "306_yahoo.com",
+                "306_hotmail.com",
+                "306_gmail.com"
+              ],
+              "uid": [
+                "5126_306_hotmail.com",
+                "5132_306_yahoo.com",
+                "5120_306_gmail.com"
+              ]
+            },
+            "scored_cnt": 14,
+            "span_seconds": 20327,
+            "txn_cnt": 14
+          },
+          {
+            "avg_model_score": 0.04679247122713356,
+            "distinct_cards": 5,
+            "distinct_devices": 1,
+            "distinct_uids": 5,
+            "dominant_slice": "C / visa / mobile",
+            "fraud_cnt": 12,
+            "fraud_loss_amt": 1184.35,
+            "fraud_rate": 1.0,
+            "ring_id": "R-2993427",
+            "sample_keys": {
+              "card1": [
+                7701,
+                7700,
+                7715
+              ],
+              "device_key": [
+                "mobile_CloudPhone_Emulator_v2_435"
+              ],
+              "email_addr": [
+                "435_yahoo.com",
+                "435_hotmail.com",
+                "435_outlook.com"
+              ],
+              "uid": [
+                "7701_435_yahoo.com",
+                "7700_435_yahoo.com",
+                "7715_435_hotmail.com"
+              ]
+            },
+            "scored_cnt": 12,
+            "span_seconds": 999,
+            "txn_cnt": 12
+          },
+          {
+            "avg_model_score": 0.10924001512878581,
+            "distinct_cards": 9,
+            "distinct_devices": 2,
+            "distinct_uids": 9,
+            "dominant_slice": "C / visa / mobile",
+            "fraud_cnt": 12,
+            "fraud_loss_amt": 1182.68,
+            "fraud_rate": 0.9230769230769231,
+            "ring_id": "R-3000327",
+            "sample_keys": {
+              "card1": [
+                8333,
+                8332,
+                8328
+              ],
+              "device_key": [
+                "mobile_CloudPhone_Emulator_v2_466",
+                "desktop_Windows_466"
+              ],
+              "email_addr": [
+                "466_icloud.com",
+                "466_gmail.com",
+                "466_yahoo.com"
+              ],
+              "uid": [
+                "8333_466_icloud.com",
+                "8332_466_gmail.com",
+                "8328_466_icloud.com"
+              ]
+            },
+            "scored_cnt": 13,
+            "span_seconds": 16286,
+            "txn_cnt": 13
+          }
+        ],
+        "skipped_hubs": {
+          "card1": 0,
+          "device_key": 0,
+          "email_addr": 0,
+          "uid": 0
+        },
+        "window": "2025-03-23 / 2025-03-25"
+      },
+      "tool": "detect_fraud_rings"
+    },
+    {
+      "arguments": {
+        "incident_date": "2025-03-24",
+        "where_clause": "ProductCD = 'C' AND card4 = 'visa' AND DeviceType = 'mobile' AND (dev_distinct_cards_24h >= 1 OR uid_cnt_1h >= 1)"
+      },
+      "result": {
+        "approval_rate_delta": -0.01812728857890148,
+        "baseline_expected_approved": 11305.24,
+        "by_disposition": {
+          "AUTO_APPROVE": {
+            "fraud_amt": 8306.4,
+            "fraud_cnt": 116,
+            "good_cnt": 200,
+            "good_gmv": 13809.02,
+            "txn_cnt": 316
+          },
+          "AUTO_DECLINE": {
+            "fraud_amt": 13920.6,
+            "fraud_cnt": 145,
+            "good_cnt": 5,
+            "good_gmv": 286.94,
+            "txn_cnt": 150
+          },
+          "STEP_UP_CHALLENGE": {
+            "fraud_amt": 6549.2,
+            "fraud_cnt": 74,
+            "good_cnt": 9,
+            "good_gmv": 1196.49,
+            "txn_cnt": 83
+          }
+        },
+        "combined_approval": 0.9675082824760244,
+        "combined_good_approval_rate": 0.9675082824760244,
+        "economics": {
+          "catch": 0.75,
+          "cost": 0.5,
+          "friction": 0.12,
+          "margin": 0.03,
+          "min_approval": 0.985
+        },
+        "expected_incremental_fraud_amt_saved": 9943.7,
+        "expected_incremental_good_dropoffs": 207.92,
+        "expected_incremental_good_margin_lost": 445.857936,
+        "expected_incremental_net_savings": 9539.342064,
+        "fp_cnt": 214,
+        "fraud_loss_saved": 28776.2,
+        "good_gmv_blocked": 15292.45,
+        "good_txns": 11470,
+        "hit_cnt": 549,
+        "incident": {
+          "expected_incremental_good_dropoffs": 37.88,
+          "expected_incremental_net_savings": 9793.058644,
+          "fp_cnt": 38,
+          "hit_cnt": 368,
+          "precision": 0.8967391304347826,
+          "tp_cnt": 330,
+          "txn_cnt": 2121
+        },
+        "incident_window": [
+          "2025-03-24",
+          "2025-03-25"
+        ],
+        "incremental_blocked_good_txns": 209,
+        "incremental_fp": 209,
+        "incremental_loss_saved": 14855.6,
+        "incremental_tp": 190,
+        "meets_approval_floor": false,
+        "outside": {
+          "expected_incremental_good_dropoffs": 170.04,
+          "expected_incremental_net_savings": -253.71658,
+          "fp_cnt": 176,
+          "hit_cnt": 181,
+          "precision": 0.027624309392265192,
+          "tp_cnt": 5,
+          "txn_cnt": 10042
+        },
+        "precision": 0.6102003642987249,
+        "stepup_fee_delta": -41.5,
+        "tp_cnt": 335,
+        "txn_cnt": 12163
+      },
+      "tool": "backtest_policy_rule"
+    },
+    {
+      "arguments": {
+        "incident_date": "2025-03-24",
+        "where_clause": "ProductCD = 'C' AND card4 = 'visa' AND DeviceType = 'mobile' AND dev_distinct_cards_24h >= 2"
+      },
+      "result": {
+        "approval_rate_delta": -0.003958151700087184,
+        "baseline_expected_approved": 11305.24,
+        "by_disposition": {
+          "AUTO_APPROVE": {
+            "fraud_amt": 5461.77,
+            "fraud_cnt": 83,
+            "good_cnt": 41,
+            "good_gmv": 3123.26,
+            "txn_cnt": 124
+          },
+          "AUTO_DECLINE": {
+            "fraud_amt": 12851.84,
+            "fraud_cnt": 143,
+            "good_cnt": 2,
+            "good_gmv": 199.81,
+            "txn_cnt": 145
+          },
+          "STEP_UP_CHALLENGE": {
+            "fraud_amt": 6235.75,
+            "fraud_cnt": 71,
+            "good_cnt": 5,
+            "good_gmv": 363.86,
+            "txn_cnt": 76
+          }
+        },
+        "combined_approval": 0.9816774193548388,
+        "combined_good_approval_rate": 0.9816774193548388,
+        "economics": {
+          "catch": 0.75,
+          "cost": 0.5,
+          "friction": 0.12,
+          "margin": 0.03,
+          "min_approval": 0.985
+        },
+        "expected_incremental_fraud_amt_saved": 7020.7075,
+        "expected_incremental_good_dropoffs": 45.4,
+        "expected_incremental_good_margin_lost": 103.303704,
+        "expected_incremental_net_savings": 6955.403796,
+        "fp_cnt": 48,
+        "fraud_loss_saved": 24549.36,
+        "good_gmv_blocked": 3686.93,
+        "good_txns": 11470,
+        "hit_cnt": 345,
+        "incident": {
+          "expected_incremental_good_dropoffs": 7.88,
+          "expected_incremental_net_savings": 7039.032544,
+          "fp_cnt": 8,
+          "hit_cnt": 302,
+          "precision": 0.9735099337748344,
+          "tp_cnt": 294,
+          "txn_cnt": 2121
+        },
+        "incident_window": [
+          "2025-03-24",
+          "2025-03-25"
+        ],
+        "incremental_blocked_good_txns": 46,
+        "incremental_fp": 46,
+        "incremental_loss_saved": 11697.52,
+        "incremental_tp": 154,
+        "meets_approval_floor": false,
+        "outside": {
+          "expected_incremental_good_dropoffs": 37.52,
+          "expected_incremental_net_savings": -83.628748,
+          "fp_cnt": 40,
+          "hit_cnt": 43,
+          "precision": 0.06976744186046512,
+          "tp_cnt": 3,
+          "txn_cnt": 10042
+        },
+        "precision": 0.8608695652173913,
+        "stepup_fee_delta": -38.0,
+        "tp_cnt": 297,
+        "txn_cnt": 12163
+      },
+      "tool": "backtest_policy_rule"
+    },
+    {
+      "arguments": {
+        "incident_date": "2025-03-24",
+        "where_clause": "ProductCD = 'C' AND card4 = 'visa' AND DeviceType = 'mobile' AND (dev_distinct_cards_24h >= 5 OR uid_cnt_1h >= 2)"
+      },
+      "result": {
+        "approval_rate_delta": -8.71839581517001e-05,
+        "baseline_expected_approved": 11305.24,
+        "by_disposition": {
+          "AUTO_APPROVE": {
+            "fraud_amt": 1843.14,
+            "fraud_cnt": 34,
+            "good_cnt": 1,
+            "good_gmv": 11.05,
+            "txn_cnt": 35
+          },
+          "AUTO_DECLINE": {
+            "fraud_amt": 8967.53,
+            "fraud_cnt": 102,
+            "good_cnt": 5,
+            "good_gmv": 286.94,
+            "txn_cnt": 107
+          },
+          "STEP_UP_CHALLENGE": {
+            "fraud_amt": 3439.68,
+            "fraud_cnt": 35,
+            "good_cnt": 0,
+            "good_gmv": 0.0,
+            "txn_cnt": 35
+          }
+        },
+        "combined_approval": 0.9855483870967742,
+        "combined_good_approval_rate": 0.9855483870967742,
+        "economics": {
+          "catch": 0.75,
+          "cost": 0.5,
+          "friction": 0.12,
+          "margin": 0.03,
+          "min_approval": 0.985
+        },
+        "expected_incremental_fraud_amt_saved": 2703.06,
+        "expected_incremental_good_dropoffs": 1.0,
+        "expected_incremental_good_margin_lost": 0.3315,
+        "expected_incremental_net_savings": 2720.2285,
+        "fp_cnt": 6,
+        "fraud_loss_saved": 14250.35,
+        "good_gmv_blocked": 297.99,
+        "good_txns": 11470,
+        "hit_cnt": 177,
+        "incident": {
+          "expected_incremental_good_dropoffs": 0.0,
+          "expected_incremental_net_savings": 2720.56,
+          "fp_cnt": 0,
+          "hit_cnt": 169,
+          "precision": 1.0,
+          "tp_cnt": 169,
+          "txn_cnt": 2121
+        },
+        "incident_window": [
+          "2025-03-24",
+          "2025-03-25"
+        ],
+        "incremental_blocked_good_txns": 1,
+        "incremental_fp": 1,
+        "incremental_loss_saved": 5282.82,
+        "incremental_tp": 69,
+        "meets_approval_floor": true,
+        "outside": {
+          "expected_incremental_good_dropoffs": 1.0,
+          "expected_incremental_net_savings": -0.3315,
+          "fp_cnt": 6,
+          "hit_cnt": 8,
+          "precision": 0.25,
+          "tp_cnt": 2,
+          "txn_cnt": 10042
+        },
+        "precision": 0.9661016949152542,
+        "stepup_fee_delta": -17.5,
+        "tp_cnt": 171,
+        "txn_cnt": 12163
+      },
+      "tool": "backtest_policy_rule"
+    }
+  ],
+  "live_calls": [],
+  "recommended": {
+    "arguments": {
+      "incident_date": "2025-03-24",
+      "where_clause": "ProductCD = 'C' AND card4 = 'visa' AND DeviceType = 'mobile' AND (dev_distinct_cards_24h >= 5 OR uid_cnt_1h >= 2)"
+    },
+    "result": {
+      "approval_rate_delta": -8.71839581517001e-05,
+      "baseline_expected_approved": 11305.24,
+      "by_disposition": {
+        "AUTO_APPROVE": {
+          "fraud_amt": 1843.14,
+          "fraud_cnt": 34,
+          "good_cnt": 1,
+          "good_gmv": 11.05,
+          "txn_cnt": 35
+        },
+        "AUTO_DECLINE": {
+          "fraud_amt": 8967.53,
+          "fraud_cnt": 102,
+          "good_cnt": 5,
+          "good_gmv": 286.94,
+          "txn_cnt": 107
+        },
+        "STEP_UP_CHALLENGE": {
+          "fraud_amt": 3439.68,
+          "fraud_cnt": 35,
+          "good_cnt": 0,
+          "good_gmv": 0.0,
+          "txn_cnt": 35
+        }
+      },
+      "combined_approval": 0.9855483870967742,
+      "combined_good_approval_rate": 0.9855483870967742,
+      "economics": {
+        "catch": 0.75,
+        "cost": 0.5,
+        "friction": 0.12,
+        "margin": 0.03,
+        "min_approval": 0.985
+      },
+      "expected_incremental_fraud_amt_saved": 2703.06,
+      "expected_incremental_good_dropoffs": 1.0,
+      "expected_incremental_good_margin_lost": 0.3315,
+      "expected_incremental_net_savings": 2720.2285,
+      "fp_cnt": 6,
+      "fraud_loss_saved": 14250.35,
+      "good_gmv_blocked": 297.99,
+      "good_txns": 11470,
+      "hit_cnt": 177,
+      "incident": {
+        "expected_incremental_good_dropoffs": 0.0,
+        "expected_incremental_net_savings": 2720.56,
+        "fp_cnt": 0,
+        "hit_cnt": 169,
+        "precision": 1.0,
+        "tp_cnt": 169,
+        "txn_cnt": 2121
+      },
+      "incident_window": [
+        "2025-03-24",
+        "2025-03-25"
+      ],
+      "incremental_blocked_good_txns": 1,
+      "incremental_fp": 1,
+      "incremental_loss_saved": 5282.82,
+      "incremental_tp": 69,
+      "meets_approval_floor": true,
+      "outside": {
+        "expected_incremental_good_dropoffs": 1.0,
+        "expected_incremental_net_savings": -0.3315,
+        "fp_cnt": 6,
+        "hit_cnt": 8,
+        "precision": 0.25,
+        "tp_cnt": 2,
+        "txn_cnt": 10042
+      },
+      "precision": 0.9661016949152542,
+      "stepup_fee_delta": -17.5,
+      "tp_cnt": 171,
+      "txn_cnt": 12163
+    },
+    "tool": "backtest_policy_rule"
+  }
+}

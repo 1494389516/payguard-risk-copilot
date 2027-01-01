@@ -73,6 +73,18 @@ def generate(seed: int = 42) -> tuple[pd.DataFrame, pd.DataFrame]:
                 rows.append((u, day * DAY + 36000 + j * 90 + rng.integers(60),
                              rng.uniform(8, 155), True, "CloudPhone_Emulator_v2", True))
 
+    # Hard negatives: bulk buyers mimic velocity bursts, shared devices mimic card rings.
+    for _ in range(115):
+        u, start = rng.integers(users), rng.integers(90 * DAY - 3600)
+        for dt in rng.choice(3600, rng.integers(3, 11), replace=False):
+            rows.append((u, start + dt, typical[u] * rng.lognormal(0, .55), False, None, False))
+    for _ in range(110):
+        start, group = rng.integers(89 * DAY), rng.integers(users // 20)
+        shared = rng.choice(device)
+        for u in group * 20 + rng.choice(20, rng.integers(4, 9), replace=False):
+            rows.append((u, start + rng.integers(DAY), typical[u] * rng.lognormal(0, .55),
+                         False, shared, False))
+
     uid, dt, amt, fraud, override, incident = map(np.asarray, zip(*rows))
     frame = profile.iloc[uid].reset_index(drop=True)
     size = len(frame)

@@ -2,10 +2,11 @@
 
 from collections import Counter, defaultdict
 from datetime import date, timedelta
-from math import fsum
+from math import fsum, isfinite
 
 import duckdb
 
+LINK_HOURS = 6.0
 KEYS = ("device_key", "uid", "card1", "email_addr")
 NOTICE = "共享键仅用于关联调查，不能证明同一自然人、法律身份或共同欺诈。"
 
@@ -33,10 +34,12 @@ class UnionFind:
 
 def detect_rings(db: duckdb.DuckDBPyConnection, target_date: date | None = None,
                  window_days: int = 3, min_txns: int = 5, max_key_txns: int = 50,
-                 max_fanout: int = 12) -> dict:
+                 max_fanout: int = 12, link_hours: float | None = LINK_HOURS) -> dict:
     """Full OOT by default; incident windows include unscored transactions at OOT boundaries."""
     if not 1 <= window_days <= 31 or min_txns < 2 or max_key_txns < 2 or max_fanout < 2:
         raise ValueError("Invalid graph window or component limits")
+    if link_hours is not None and (not isfinite(link_hours) or link_hours <= 0):
+        raise ValueError("link_hours must be positive and finite, or None")
     if target_date is None:
         source = "FROM oot_scored t"
         args = []
@@ -53,8 +56,8 @@ def detect_rings(db: duckdb.DuckDBPyConnection, target_date: date | None = None,
         SELECT t.TransactionID, t.device_key, t.uid, t.card1, t.email_addr, t.isFraud,
                t.TransactionAmt::DECIMAL(18,3), score,
                concat_ws(' / ', coalesce(t.ProductCD, '?'), coalesce(t.card4, '?'),
-                         coalesce(t.DeviceType, '?'))
-        {source} ORDER BY t.TransactionID
+                         coalesce(t.DeviceType, '?')), epoch(t.txn_ts)
+        {source} ORDER BY t.txn_ts, t.TransactionID
     """, args).fetchall()
     forest = UnionFind(len(rows))
     skipped = {}
@@ -73,11 +76,16 @@ def detect_rings(db: duckdb.DuckDBPyConnection, target_date: date | None = None,
                 if len(neighbors[value]) > max_fanout:
                     hubs.add(value)
         skipped[key] = len(hubs)
-        first = {}
+        # Rows are chronological: a shared key links neighbours in time, not a whole address book.
+        last = {}
         for i, row in enumerate(rows):
             value = row[col]
-            if value is not None and freq[value] > 1 and value not in hubs:
-                forest.union(i, first.setdefault(value, i))
+            if value is None or value in hubs:
+                continue
+            j = last.get(value)
+            if j is not None and (link_hours is None or row[9] - rows[j][9] <= link_hours * 3600):
+                forest.union(i, j)
+            last[value] = i
 
     groups = defaultdict(list)
     for i, row in enumerate(rows):
@@ -93,7 +101,8 @@ def detect_rings(db: duckdb.DuckDBPyConnection, target_date: date | None = None,
         frauds = sum(r[5] for r in group)
         scores = [r[7] for r in group if r[7] is not None]
         rings.append({
-            "ring_id": f"R-{group[0][0]}", "txn_cnt": len(group),
+            "ring_id": f"R-{min(r[0] for r in group)}", "txn_cnt": len(group),
+            "span_seconds": int(group[-1][9] - group[0][9]),
             "distinct_uids": len(keys["uid"]), "distinct_devices": len(keys["device_key"]),
             "distinct_cards": len(keys["card1"]), "fraud_cnt": frauds,
             "fraud_rate": frauds / len(group),
@@ -103,5 +112,18 @@ def detect_rings(db: duckdb.DuckDBPyConnection, target_date: date | None = None,
             "sample_keys": {k: [v for v, _ in counts.most_common(3)] for k, counts in keys.items()},
         })
     rings.sort(key=lambda r: (-r["fraud_loss_amt"], r["ring_id"]))
-    return {"window": window, "min_txns": min_txns, "max_key_txns": max_key_txns,
+    # Score all structural candidates before the agent takes its loss-ranked sample.
+    covered = sum(r["txn_cnt"] for r in rings)
+    positives = sum(r["fraud_cnt"] for r in rings)
+    frauds = sum(r[5] for r in rows)
+    evaluation = {
+        "population": len(rows), "population_frauds": frauds, "components": len(rings),
+        "zero_fraud_components": sum(r["fraud_cnt"] == 0 for r in rings),
+        "linked_txns": covered, "linked_frauds": positives,
+        "coverage": covered / len(rows) if rows else None,
+        "linked_fraud_rate": positives / covered if covered else None,
+        "fraud_recall": positives / frauds if frauds else None,
+    }
+    return {"window": window, "link_hours": link_hours, "evaluation": evaluation,
+            "min_txns": min_txns, "max_key_txns": max_key_txns,
             "max_fanout": max_fanout, "skipped_hubs": skipped, "notice": NOTICE, "rings": rings}

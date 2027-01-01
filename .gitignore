@@ -9,4 +9,13 @@ PayGuard-支付反欺诈实习项目报告.md
 data/raw/*
 !data/raw/.gitkeep
 *.duckdb*
-reports/*
+/reports/*
+!/reports/model_metrics.json
+!/reports/strategy_summary.json
+!/reports/fraud_rings.json
+!/reports/agent_trace.json
+!/reports/investigation_tasks.jsonl
+!/reports/sample_incident_report.md
+!/reports/tradeoff_curve.png
+!/reports/psi_monitor.png
+!/reports/psi_vs_daily_spike.png

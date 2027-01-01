@@ -78,30 +78,50 @@ def frontier(points: list) -> list:
 
 
 def plot_tradeoff(groups, floor, reports):
-    fig = Figure(figsize=(11, 5), layout="constrained")
+    fig = Figure(figsize=(11.5, 5.8))
+    fig.subplots_adjust(left=.08, right=.98, top=.71, bottom=.29, wspace=.28)
     axes = fig.subplots(1, 2)
-    fig.suptitle("Payment approval vs fraud capture", fontsize=16, color="#193856", weight="bold")
-    left = min(floor - .025, min(g[-1]["approval_rate"] for g in groups) - .003)
-    for label, color, points, pick, blind in groups:
+    base, policy = [g[-1] for g in groups]
+    delta = policy["net_saved_value"] - base["net_saved_value"]
+    capture = 100 * (policy["fraud_dollar_capture"] - base["fraud_dollar_capture"])
+    approval = 100 * (policy["approval_rate"] - base["approval_rate"])
+    ink = "#102e49"
+    fig.text(.02, .94, "Payment approval vs. fraud capture", fontsize=17, color=ink, weight="bold")
+    fig.text(.02, .845, f"3-tier vs. 2-tier on OOT    |    Net savings {'+' if delta >= 0 else '-'}${abs(delta):,.2f}"
+             f"    |    Capture {capture:+.2f} pp    |    Approval {approval:+.2f} pp",
+             fontsize=11, weight="bold", color=ink, bbox=dict(fc="#e4f3fa", ec="none", pad=7))
+    frontier_points = []
+    for (label, color, points, pick, blind), marker in zip(groups, ("s", "o")):
         edge = frontier(points)
+        frontier_points.extend(edge)
+        frontier_points.append(pick)
         axes[0].plot([p["approval_rate"] for p in edge], [p["fraud_dollar_capture"] for p in edge],
-                     lw=2, color=color, label=label)
+                     lw=2, color=color)
         for ax, pt in zip(axes, (pick, blind)):
-            ax.scatter(pt["approval_rate"], pt["fraud_dollar_capture"], s=115, color=color,
-                       label=f"{label}: {pt['fraud_dollar_capture']:.2%}" if ax == axes[1] else None,
-                       edgecolors="white", zorder=4)
-    for ax, title in zip(axes, ("Validation  /  select on mature labels", "Blind OOT  /  frozen thresholds")):
-        ax.axvline(floor, color="#526579", ls="--", label=f"Floor: {floor:.1%}")
-        ax.set(xlim=(left, 1.002), xlabel="Good payment approval", title=title)
+            ax.scatter(pt["approval_rate"], pt["fraud_dollar_capture"], marker=marker,
+                       s=112 if marker == "s" else 74, color=color, edgecolors="white", zorder=4,
+                       label=f"{label}   {pt['approval_rate']:.3%} approval / {pt['fraud_dollar_capture']:.3%} capture")
+    for ax, title, index in zip(axes, ("Validation frontiers", "Blind OOT  /  thresholds frozen on validation"),
+                                (-2, -1)):
+        rates = [floor, *(g[index]["approval_rate"] for g in groups)]
+        pad = max(.001, (max(rates) - min(rates)) * .55)
+        ax.axvline(floor, color="#495668", ls="--", lw=1.5, label=f"Good approval floor: {floor:.1%}")
+        ax.set(xlim=(min(rates) - pad, max(rates) + pad), xlabel="Good approval rate")
+        ax.set_title(title, loc="left", pad=12, fontsize=12, color=ink, weight="bold")
         for axis in (ax.xaxis, ax.yaxis):
-            axis.set_major_formatter(PercentFormatter(1, decimals=1))
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.grid(alpha=.15)
-        ax.locator_params(axis="x", nbins=5)
-        ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -.16), fontsize=9)
+            axis.set_major_formatter(PercentFormatter(1, decimals=2))
+        ax.spines[:].set_visible(False)
+        ax.tick_params(length=0, pad=6, labelsize=9)
+        ax.grid(color="#dde5ed", lw=.7)
+        ax.locator_params(axis="both", nbins=5)
+        ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -.22), fontsize=9.5)
+    left, right = axes[0].get_xlim()
+    visible = [p["fraud_dollar_capture"] for p in frontier_points if left <= p["approval_rate"] <= right]
+    margin = max(.005, (max(visible) - min(visible)) * .2)
+    axes[0].set_ylim(min(visible) - margin, max(visible) + margin)
     axes[0].set_ylabel("Fraud dollars captured")
     axes[1].margins(y=.35)
-    fig.savefig(reports / "tradeoff_curve.png", dpi=200)
+    fig.savefig(reports / "tradeoff_curve.png", dpi=300, bbox_inches="tight", pad_inches=.18)
 
 
 def export_tasks(db, reports, pick):
@@ -145,6 +165,37 @@ def export_tasks(db, reports, pick):
     return len(tasks)
 
 
+def daily_sensitivity(db, hard, params):
+    """Compare the same payments under both frozen policies, resampling whole days."""
+    rows = db.execute("""
+        WITH flows AS (
+            SELECT txn_ts::DATE AS day, decision, score, isFraud,
+                   IF(isFraud=1, TransactionAmt, -? * TransactionAmt) AS block_value,
+                   IF(isFraud=1, ? * TransactionAmt, -? * TransactionAmt) - ? AS verify_value
+            FROM oot_decisions
+        )
+        SELECT day, count(*), sum(
+            CASE decision WHEN 'AUTO_DECLINE' THEN block_value
+                          WHEN 'STEP_UP_CHALLENGE' THEN verify_value ELSE 0 END
+            - IF(score >= ?, block_value, 0)) AS uplift,
+            1 - avg(CASE decision WHEN 'AUTO_DECLINE' THEN 1
+                                  WHEN 'STEP_UP_CHALLENGE' THEN ? ELSE 0 END)
+                FILTER (WHERE isFraud=0) AS approval
+        FROM flows GROUP BY day ORDER BY day
+    """, [params.margin, params.catch, params.margin * params.friction, params.cost,
+          hard["t_block"], params.friction]).fetchall()
+    delta = np.array([float(row[2]) for row in rows])
+    rng = np.random.default_rng(42)
+    samples = rng.choice(delta, size=(4000, len(delta))).sum(axis=1)
+    return {
+        "days": [{"date": str(day), "transactions": n, "net_delta": float(value),
+                  "approval_rate": approval} for day, n, value, approval in rows],
+        "days_below_floor": sum(r[3] is not None and r[3] < params.min_approval for r in rows),
+        "net_delta": float(delta.sum()),
+        "day_bootstrap_p025_p975": np.quantile(samples, [.025, .975]).tolist(),
+    }
+
+
 def simulate(db, reports: Path, params: Economics = Economics()) -> dict:
     hard, stepped = sweep(db, params)
 
@@ -158,12 +209,13 @@ def simulate(db, reports: Path, params: Economics = Economics()) -> dict:
     blind = Portfolio(db.sql("""SELECT score, isFraud, TransactionAmt FROM oot_scored
                                 ORDER BY score, TransactionID""").df(), params)
     baseline, recommended = [blind.evaluate(p["t_stepup"], p["t_block"]) for p in (base_val, step_val)]
-    plot_tradeoff([("Hard block", "#d45732", hard, base_val, baseline),
-                   ("Step-up + block", "#007a77", stepped, step_val, recommended)],
+    plot_tradeoff([("2-tier", "#bd4900", hard, base_val, baseline),
+                   ("3-tier", "#0072b2", stepped, step_val, recommended)],
                   params.min_approval, reports)
     summary = dict(parameters=params.model_dump(), selection_split="val_scored:label_mature",
                    validation={"hard_block": base_val, "recommended": step_val},
                    evaluation_split="oot_scored", hard_block=baseline, recommended=recommended,
                    task_count=export_tasks(db, reports, recommended))
+    summary["sensitivity"] = daily_sensitivity(db, baseline, params)
     (reports / "strategy_summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False))
     return summary

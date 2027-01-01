@@ -6,6 +6,7 @@ dynamic = ["dependencies"]
 
 [project.optional-dependencies]
 live = ["openai>=1.55,<3"]
+spark = ["pyspark>=3.5,<5"]
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}

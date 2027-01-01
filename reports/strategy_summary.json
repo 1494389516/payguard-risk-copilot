@@ -1,0 +1,168 @@
+{
+  "parameters": {
+    "catch": 0.75,
+    "friction": 0.12,
+    "cost": 0.5,
+    "margin": 0.03,
+    "min_approval": 0.985
+  },
+  "selection_split": "val_scored:label_mature",
+  "validation": {
+    "hard_block": {
+      "t_stepup": 0.08445113769178648,
+      "t_block": 0.08445113769178648,
+      "approval_rate": 0.9864284487201512,
+      "meets_approval_floor": true,
+      "fraud_dollar_capture": 0.8857365179764365,
+      "fraud_count_recall": 0.5602836879432624,
+      "fraud_loss_prevented": 36448.04,
+      "good_margin_lost": 163.9785,
+      "stepup_cost": 0.0,
+      "net_saved_value": 36284.0615,
+      "auto_decline": 158,
+      "step_up_challenge": 0,
+      "auto_approve": 5804
+    },
+    "recommended": {
+      "t_stepup": 0.04774183226072854,
+      "t_block": 0.10387399728202745,
+      "approval_rate": 0.9857137948806047,
+      "meets_approval_floor": true,
+      "fraud_dollar_capture": 0.8933441765949826,
+      "fraud_count_recall": 0.601063829787234,
+      "fraud_loss_prevented": 36761.095,
+      "good_margin_lost": 163.25167199999999,
+      "stepup_cost": 76.0,
+      "net_saved_value": 36521.843328,
+      "auto_decline": 144,
+      "step_up_challenge": 152,
+      "auto_approve": 5666
+    }
+  },
+  "evaluation_split": "oot_scored",
+  "hard_block": {
+    "t_stepup": 0.08445113769178648,
+    "t_block": 0.08445113769178648,
+    "approval_rate": 0.9870967741935484,
+    "meets_approval_floor": true,
+    "fraud_dollar_capture": 0.7226953847417775,
+    "fraud_count_recall": 0.5454545454545454,
+    "fraud_loss_prevented": 64743.62,
+    "good_margin_lost": 371.7039,
+    "stepup_cost": 0.0,
+    "net_saved_value": 64371.9161,
+    "auto_decline": 526,
+    "step_up_challenge": 0,
+    "auto_approve": 11637
+  },
+  "recommended": {
+    "t_stepup": 0.04774183226072854,
+    "t_block": 0.10387399728202745,
+    "approval_rate": 0.9856355710549259,
+    "meets_approval_floor": true,
+    "fraud_dollar_capture": 0.7591633410101006,
+    "fraud_count_recall": 0.6103896103896104,
+    "fraud_loss_prevented": 68010.65,
+    "good_margin_lost": 372.37798799999996,
+    "stepup_cost": 182.5,
+    "net_saved_value": 67455.772012,
+    "auto_decline": 486,
+    "step_up_challenge": 365,
+    "auto_approve": 11312
+  },
+  "task_count": 33,
+  "sensitivity": {
+    "days": [
+      {
+        "date": "2025-03-18",
+        "transactions": 284,
+        "net_delta": 1.675376,
+        "approval_rate": 0.9871111111111112
+      },
+      {
+        "date": "2025-03-19",
+        "transactions": 927,
+        "net_delta": -15.966380000000001,
+        "approval_rate": 0.9779690949227373
+      },
+      {
+        "date": "2025-03-20",
+        "transactions": 885,
+        "net_delta": 138.785696,
+        "approval_rate": 0.9835046728971962
+      },
+      {
+        "date": "2025-03-21",
+        "transactions": 876,
+        "net_delta": 23.006404000000003,
+        "approval_rate": 0.983493552168816
+      },
+      {
+        "date": "2025-03-22",
+        "transactions": 893,
+        "net_delta": -5.232952000000001,
+        "approval_rate": 0.9913615023474178
+      },
+      {
+        "date": "2025-03-23",
+        "transactions": 901,
+        "net_delta": -11.719952,
+        "approval_rate": 0.982152466367713
+      },
+      {
+        "date": "2025-03-24",
+        "transactions": 1076,
+        "net_delta": 1079.600148,
+        "approval_rate": 0.9883585564610011
+      },
+      {
+        "date": "2025-03-25",
+        "transactions": 1045,
+        "net_delta": 1505.4144799999992,
+        "approval_rate": 0.9937631887456038
+      },
+      {
+        "date": "2025-03-26",
+        "transactions": 879,
+        "net_delta": -8.559016,
+        "approval_rate": 0.9854719235364396
+      },
+      {
+        "date": "2025-03-27",
+        "transactions": 902,
+        "net_delta": -13.795848000000003,
+        "approval_rate": 0.9881264108352145
+      },
+      {
+        "date": "2025-03-28",
+        "transactions": 848,
+        "net_delta": 189.251092,
+        "approval_rate": 0.9837968561064087
+      },
+      {
+        "date": "2025-03-29",
+        "transactions": 868,
+        "net_delta": 214.8188,
+        "approval_rate": 0.9912264150943396
+      },
+      {
+        "date": "2025-03-30",
+        "transactions": 914,
+        "net_delta": -28.715823999999998,
+        "approval_rate": 0.9813392857142857
+      },
+      {
+        "date": "2025-03-31",
+        "transactions": 865,
+        "net_delta": 15.293887999999999,
+        "approval_rate": 0.9828982035928143
+      }
+    ],
+    "days_below_floor": 7,
+    "net_delta": 3083.8559119999986,
+    "day_bootstrap_p025_p975": [
+      328.4582736,
+      7020.3741734999985
+    ]
+  }
+}

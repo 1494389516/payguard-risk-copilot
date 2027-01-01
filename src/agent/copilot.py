@@ -45,15 +45,19 @@ def fmt(value, spec=".2f"):
 
 
 def ring_section(graph):
+    stats = graph["evaluation"]
     lines = ["", "## Fraud Ring / Gang Clustering Analysis", "",
              f"窗口：{graph['window']}。{graph['notice']}",
+             f"同键相邻交易最多间隔 {graph['link_hours']:g} 小时。"
+             f"共 {stats['components']} 个结构候选，覆盖 {stats['linked_txns']} / {stats['population']} 笔，"
+             f"其中 {stats['zero_fraud_components']} 个分量没有已标记欺诈。下表按事后损失排序。",
              "仅使用窗口内有 OOT 分数的交易计算均分。", "",
              "|分量|笔数|UID|设备|卡|欺诈笔数|欺诈率|损失 ($)|有分笔数|均分|主要切片|",
              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|"]
     for r in graph["rings"]:
         lines.append(f"|{r['ring_id']}|{r['txn_cnt']}|{r['distinct_uids']}|{r['distinct_devices']}|"
                      f"{r['distinct_cards']}|{r['fraud_cnt']}|{r['fraud_rate']:.4%}|"
-                     f"{r['fraud_loss_amt']:,.3f}|{r['scored_cnt']}|{fmt(r['avg_model_score'], '.6f')}|"
+                     f"{r['fraud_loss_amt']:,.2f}|{r['scored_cnt']}|{fmt(r['avg_model_score'], '.6f')}|"
                      f"{r['dominant_slice']}|")
     if not graph["rings"]:
         lines.append("\n窗口内没有满足条件的连通分量。")
@@ -67,9 +71,9 @@ def rule_section(records):
     lines = ["", "## OOT 增量回测", "",
              f"好单 {first['good_txns']} 笔，原策略预期通过 {first['baseline_expected_approved']} 笔。"
              f"组合通过率下限 {p['min_approval']:.3%}。验证流失率 {p['friction']:.2%}，"
-             f"欺诈捕获率 {p['catch']:.2%}，单次费用 ${p['cost']}，好单毛利率 {p['margin']:.2%}。",
+             f"欺诈捕获率 {p['catch']:.2%}，单次费用 ${p['cost']:,.2f}，好单毛利率 {p['margin']:.2%}。",
              "", "增量净节省 = 新增拦截金额 − 新增毛利损失 − 验证费用变化。负费用表示节约。"
-             "组合通过率 =（原预期通过笔数 − 新增流失）/ 好单总数。", "",
+             "组合通过率 =（原预期通过笔数 − 新增流失）/ 好单总数。增量按未舍入值计算，金额展示至美分。", "",
              "|规则|命中|TP|FP|精确率|新增拒绝好单|新增流失|组合通过率|满足下限|",
              "|---|---:|---:|---:|---:|---:|---:|---:|---|"]
     for i, item in enumerate(rules, 1):
@@ -81,16 +85,27 @@ def rule_section(records):
               "|---|---:|---:|---:|---:|---:|"]
     for i, item in enumerate(rules, 1):
         r = item["result"]
-        lines.append(f"|{i}|{r['expected_incremental_fraud_amt_saved']}|"
-                     f"{r['expected_incremental_good_margin_lost']}|{r['stepup_fee_delta']}|"
-                     f"{r['expected_incremental_net_savings']}|")
+        lines.append(f"|{i}|{r['expected_incremental_fraud_amt_saved']:,.2f}|"
+                     f"{r['expected_incremental_good_margin_lost']:,.2f}|{r['stepup_fee_delta']:,.2f}|"
+                     f"{r['expected_incremental_net_savings']:,.2f}|")
+    start, end = first["incident_window"]
+    lines += ["", "### 收益是否依赖异常事件？", "",
+              f"事件期为 {start} 至 {end} 的连续告警日。其余日期只作敏感性分析，不是独立验证集。",
+              "", "|规则|时段|交易|命中|TP|FP|精确率|增量净节省 ($)|",
+              "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for i, item in enumerate(rules, 1):
+        for period, label in (("incident", "事件期"), ("outside", "其余日期")):
+            part = item["result"][period]
+            lines.append(f"|{i}|{label}|{part['txn_cnt']}|{part['hit_cnt']}|{part['tp_cnt']}|"
+                         f"{part['fp_cnt']}|{fmt(part['precision'], '.2%')}|"
+                         f"{part['expected_incremental_net_savings']:,.2f}|")
     for i, item in enumerate(rules, 1):
         lines += ["", f"**规则 {i}**：`{item['arguments']['where_clause']}`", "",
                   "|原处置|命中|好单|欺诈|好单 GMV ($)|欺诈金额 ($)|",
                   "|---|---:|---:|---:|---:|---:|"]
         for tier, row in sorted(item["result"]["by_disposition"].items()):
             lines.append(f"|{tier}|{row['txn_cnt']}|{row['good_cnt']}|{row['fraud_cnt']}|"
-                         f"{row['good_gmv']}|{row['fraud_amt']}|")
+                         f"{row['good_gmv']:,.2f}|{row['fraud_amt']:,.2f}|")
     return lines
 
 
@@ -129,8 +144,13 @@ def render_report(records: list[dict]) -> str:
     graph = next(item["result"] for item in records if item["tool"] == "detect_fraud_rings")
     lines += ring_section(graph) + rule_section(records)
     best = choose_rule(records)
-    lines += ["", (f"建议进入影子验证：`{best['arguments']['where_clause']}`。"
-                   if best else "预算内无正增量候选，维持现有策略。"),
+    recommendation = "预算内无正增量候选，维持现有策略。"
+    if best:
+        outside = best["result"]["outside"]
+        scope = ("仅建议作为事件应急规则进行影子验证，暂无常态收益证据"
+                 if outside["expected_incremental_net_savings"] <= 0 else "建议进入影子验证")
+        recommendation = f"{scope}：`{best['arguments']['where_clause']}`。"
+    lines += ["", recommendation,
               "候选规则在观察到异常后提出，属于事后回测，不计入冻结策略的盲测收益。",
               "", "这是按交易日回溯的成熟标签分析。实体关联用于提出调查假设，不代表已证实的攻击来源。"]
     return "\n".join(lines) + "\n"
@@ -212,7 +232,7 @@ def investigate(tools: RiskTools, reports: Path, mode: str) -> dict:
         segment = " AND ".join(clauses)
         peak = max((e["peak_cards_24h"] for e in entities), default=0)
         strict = max(3, min(peak, 5))
-        options = [{"where_clause": f"{segment} AND {condition}"} for condition in (
+        options = [{"where_clause": f"{segment} AND {condition}", "incident_date": day} for condition in (
             "(dev_distinct_cards_24h >= 1 OR uid_cnt_1h >= 1)",
             "dev_distinct_cards_24h >= 2",
             f"(dev_distinct_cards_24h >= {strict} OR uid_cnt_1h >= 2)",

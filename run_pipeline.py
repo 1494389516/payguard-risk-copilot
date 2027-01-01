@@ -36,13 +36,15 @@ def run(data_mode: str, agent_mode: str, output: Path = ROOT, params: Economics 
         print("Recommended:", summary["recommended"])
     with duckdb.connect(str(path), read_only=True, config={"enable_external_access": "false"}) as db:
         rings = detect_rings(db)
+        rings["unrestricted_time_baseline"] = detect_rings(db, link_hours=None)["evaluation"]
         (reports / "fraud_rings.json").write_text(json.dumps(rings, indent=2, allow_nan=False))
         print("Top OOT ring:", rings["rings"][:1])
         policy = summary["recommended"]
         tools = RiskTools(db, policy["t_block"], policy["t_stepup"], economics=params)
         trace = investigate(tools, reports, agent_mode)
     print("Verified incident report:", reports / "sample_incident_report.md")
-    print("Candidate:", trace["recommended"])
+    candidate = trace["recommended"]
+    print("Candidate:", candidate["arguments"] if candidate else None)
     print(f"Pipeline: {time.perf_counter() - start:.2f}s")
 
 
