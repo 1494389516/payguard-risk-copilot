@@ -8,6 +8,8 @@ import sqlglot
 from pydantic import Field, validate_call
 from sqlglot import exp
 
+from src.graph_rings import detect_rings
+from src.strategy_sim import Economics
 from src.train_oot import HISTORY, STATIC
 
 DENIED = re.compile(
@@ -78,11 +80,13 @@ def json_value(value):
 
 class RiskTools:
     def __init__(self, db: duckdb.DuckDBPyConnection, t_block: float,
-                 t_stepup: float | None = None, friction: float = .12):
+                 t_stepup: float | None = None, friction: float = .12, *,
+                 economics: Economics | None = None):
         self.t_stepup = t_block if t_stepup is None else t_stepup
-        if not 0 <= self.t_stepup <= t_block <= 1 or not 0 <= friction <= 1:
+        if not 0 <= self.t_stepup <= t_block <= 1:
             raise ValueError("Invalid policy parameters")
-        self.friction = friction
+        self.economics = economics or Economics(friction=friction)
+        self.friction = self.economics.friction
         self.db, self.t_block = db, t_block
 
     def _rows(self, query: str, params=None) -> list[dict]:
@@ -137,7 +141,7 @@ class RiskTools:
                             ORDER BY txn_ts, TransactionID)[:5] AS trail
                 FROM dws_txn_features,
                      LATERAL (VALUES ('uid', uid), ('device_key', device_key)) v(kind,entity)
-                WHERE txn_ts::DATE = ?
+                WHERE txn_ts::DATE = ? AND entity IS NOT NULL
                 GROUP BY kind, entity
             )
             SELECT * FROM entities
@@ -146,28 +150,73 @@ class RiskTools:
         """, [date.fromisoformat(target_date), limit])
 
     @validate_call
+    def detect_fraud_rings(
+        self, target_date: str, window_days: Annotated[int, Field(ge=1, le=31)] = 3,
+        limit: Annotated[int, Field(ge=1, le=30)] = 5
+    ) -> dict:
+        result = detect_rings(self.db, date.fromisoformat(target_date), window_days)
+        result["rings"] = result["rings"][:limit]
+        return result
+
+    @validate_call
     def backtest_policy_rule(
         self, where_clause: str, eval_split: Literal["oot"] = "oot",
         current_t_block: Annotated[float, Field(ge=0, le=1)] | None = None
     ) -> dict:
         predicate = guarded_sql(where_clause, rule=True)
         block = self.t_block if current_t_block is None else current_t_block
-        return self._rows(f"""
+        rows = self.db.execute(f"""
             WITH labeled AS (
-                SELECT *, ({predicate}) AS hit, score < ? AS not_blocked FROM oot_scored
+                SELECT isFraud, TransactionAmt::DECIMAL(18,3) AS amount, ({predicate}) AS hit,
+                       CASE WHEN score >= ? THEN 'AUTO_DECLINE'
+                            WHEN score >= ? THEN 'STEP_UP_CHALLENGE'
+                            ELSE 'AUTO_APPROVE' END AS tier
+                FROM oot_scored
             )
-            SELECT count(*) FILTER (WHERE hit) AS hit_cnt,
-                   count(*) FILTER (WHERE hit AND isFraud=1) AS tp_cnt,
-                   count(*) FILTER (WHERE hit AND isFraud=0) AS fp_cnt,
-                   tp_cnt / nullif(hit_cnt, 0) AS precision,
-                   sum(if(hit AND isFraud=1, TransactionAmt, 0)) AS fraud_loss_saved,
-                   sum(if(hit AND isFraud=0, TransactionAmt, 0)) AS good_gmv_blocked,
-                   count(*) FILTER (WHERE hit AND not_blocked AND isFraud=1) AS incremental_tp,
-                   count(*) FILTER (WHERE hit AND not_blocked AND isFraud=0) AS incremental_fp,
-                   sum(if(hit AND not_blocked AND isFraud=1, TransactionAmt, 0)) AS incremental_loss_saved,
-                   -incremental_fp / nullif(count(*) FILTER (WHERE isFraud=0), 0) AS approval_rate_delta,
-                   1 - avg(CASE WHEN hit OR NOT not_blocked THEN 1
-                                WHEN score >= ? THEN ? ELSE 0 END)
-                       FILTER (WHERE isFraud=0) AS combined_approval
-            FROM labeled
-        """, [block, self.t_stepup, self.friction])[0]
+            SELECT tier, count(*) FILTER (WHERE isFraud=0),
+                   count(*) FILTER (WHERE hit AND isFraud=0),
+                   count(*) FILTER (WHERE hit AND isFraud=1),
+                   sum(if(hit AND isFraud=0, amount, 0)),
+                   sum(if(hit AND isFraud=1, amount, 0))
+            FROM labeled GROUP BY tier
+        """, [block, self.t_stepup]).fetchall()
+        tiers = ("AUTO_APPROVE", "STEP_UP_CHALLENGE", "AUTO_DECLINE")
+        totals = dict.fromkeys(tiers, 0)
+        matched = {tier: dict(txn_cnt=0, good_cnt=0, fraud_cnt=0, good_gmv=0, fraud_amt=0)
+                   for tier in tiers}
+        for tier, good, fp, tp, gmv, loss in rows:
+            totals[tier] = good
+            matched[tier] = dict(txn_cnt=fp + tp, good_cnt=fp, fraud_cnt=tp,
+                                 good_gmv=gmv, fraud_amt=loss)
+        good = sum(totals.values())
+        if not good:
+            raise ValueError("An approval rate requires good transactions")
+        approve, step, decline = (matched[tier] for tier in tiers)
+        p = self.economics
+        friction, catch, cost, margin, floor = (Decimal(str(v)) for v in
+            (p.friction, p.catch, p.cost, p.margin, p.min_approval))
+        # Only the fraction that would have cleared the challenge is newly lost or saved.
+        drops = approve["good_cnt"] + step["good_cnt"] * (1 - friction)
+        saved = approve["fraud_amt"] + step["fraud_amt"] * (1 - catch)
+        lost = (approve["good_gmv"] + step["good_gmv"] * (1 - friction)) * margin
+        fees = -step["txn_cnt"] * cost
+        before = totals["AUTO_APPROVE"] + totals["STEP_UP_CHALLENGE"] * (1 - friction)
+        combined = (before - drops) / good
+        inc_tp = approve["fraud_cnt"] + step["fraud_cnt"]
+        inc_fp = approve["good_cnt"] + step["good_cnt"]
+        inc_amt = approve["fraud_amt"] + step["fraud_amt"]
+        tp, fp = inc_tp + decline["fraud_cnt"], inc_fp + decline["good_cnt"]
+        return json_value(dict(
+            hit_cnt=tp + fp, tp_cnt=tp, fp_cnt=fp, precision=tp / (tp + fp) if tp + fp else None,
+            fraud_loss_saved=inc_amt + decline["fraud_amt"],
+            good_gmv_blocked=sum(t["good_gmv"] for t in matched.values()),
+            by_disposition=matched, incremental_tp=inc_tp, incremental_fp=inc_fp,
+            incremental_loss_saved=inc_amt, incremental_blocked_good_txns=inc_fp,
+            expected_incremental_good_dropoffs=drops, expected_incremental_fraud_amt_saved=saved,
+            expected_incremental_good_margin_lost=lost, stepup_fee_delta=fees,
+            expected_incremental_net_savings=saved - lost - fees,
+            good_txns=good, baseline_expected_approved=before,
+            approval_rate_delta=-drops / good, combined_approval=combined,
+            combined_good_approval_rate=combined, meets_approval_floor=combined >= floor,
+            economics=p.model_dump(),
+        ))

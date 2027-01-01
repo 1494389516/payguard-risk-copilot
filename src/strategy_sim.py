@@ -19,39 +19,51 @@ class Economics(BaseModel, frozen=True):
     min_approval: float = Field(.985, ge=0, le=1)
 
 
+class Portfolio:
+    """Sorted score cutoffs, with integer prefix sums in thousandths of a dollar."""
+
+    def __init__(self, data, params):
+        self.params = params
+        self.scores = data.score.to_numpy()
+        fraud = data.isFraud.to_numpy(dtype=np.int64)
+        amount = np.rint(data.TransactionAmt.to_numpy() * 1000).astype(np.int64)
+        stats = np.column_stack((fraud, 1 - fraud, amount * fraud, amount * (1 - fraud)))
+        self.prefix = np.vstack((np.zeros(4, dtype=np.int64), np.cumsum(stats, axis=0)))
+
+    def evaluate(self, step, block):
+        p = self.params
+        lower, upper = self.scores.searchsorted([step, block])
+        total = self.prefix[-1]
+        denied = total - self.prefix[upper]
+        gray = self.prefix[upper] - self.prefix[lower]
+        saved = (denied[2] + p.catch * gray[2]) / 1000
+        lost = (denied[3] + p.friction * gray[3]) * p.margin / 1000
+        cost = (upper - lower) * p.cost
+        approval = float(1 - (denied[1] + p.friction * gray[1]) / total[1])
+        return dict(
+            t_stepup=float(step), t_block=float(block), approval_rate=approval,
+            meets_approval_floor=approval >= p.min_approval,
+            fraud_dollar_capture=float(saved * 1000 / total[2]),
+            fraud_count_recall=float((denied[0] + p.catch * gray[0]) / total[0]),
+            fraud_loss_prevented=float(saved), good_margin_lost=float(lost),
+            stepup_cost=float(cost), net_saved_value=float(saved - lost - cost),
+            auto_decline=int(len(self.scores) - upper), step_up_challenge=int(upper - lower),
+            auto_approve=int(lower),
+        )
+
+
 def sweep(db: duckdb.DuckDBPyConnection, params: Economics) -> tuple[list, list]:
-    data = db.sql("""SELECT score, isFraud, TransactionAmt FROM oot_scored
+    data = db.sql("""SELECT score, isFraud, TransactionAmt FROM val_scored WHERE label_mature
                      ORDER BY score, TransactionID""").df()
-    # Prefix sums make each tier evaluation independent of portfolio size.
-    fraud = data.isFraud.to_numpy()
-    amount = data.TransactionAmt.to_numpy()
-    stats = np.column_stack((fraud, 1 - fraud, amount * fraud, amount * (1 - fraud)))
-    prefix = np.vstack((np.zeros(4), np.cumsum(stats, axis=0)))
-    total = prefix[-1]
+    val = Portfolio(data, params)
     grid = np.unique(np.r_[0, np.geomspace(.001, 1, 110),
                            data.score.quantile(np.linspace(.8, .999, 70))])
-    indices = np.searchsorted(data.score, grid)
     hard, stepped = [], []
-    for b, upper in enumerate(indices):
-        block = total - prefix[upper]
-        for s, lower in enumerate(indices[:b + 1]):
-            gray = prefix[upper] - prefix[lower]
-            saved = block[2] + params.catch * gray[2]
-            lost = (block[3] + params.friction * gray[3]) * params.margin
-            cost = (upper - lower) * params.cost
-            point = dict(
-                t_stepup=float(grid[s]), t_block=float(grid[b]),
-                approval_rate=float(1 - (block[1] + params.friction * gray[1]) / total[1]),
-                fraud_dollar_capture=float(saved / total[2]),
-                fraud_count_recall=float((block[0] + params.catch * gray[0]) / total[0]),
-                fraud_loss_prevented=float(saved), good_margin_lost=float(lost),
-                stepup_cost=float(cost), net_saved_value=float(saved - lost - cost),
-                auto_decline=int(len(data) - upper), step_up_challenge=int(upper - lower),
-                auto_approve=int(lower),
-            )
-            if b == s:
-                hard.append(point)
-            elif lower < upper:
+    for b, block in enumerate(grid):
+        hard.append(val.evaluate(block, block))
+        for step in grid[:b]:
+            point = val.evaluate(step, block)
+            if point["step_up_challenge"]:
                 stepped.append(point)
     return hard, stepped
 
@@ -66,26 +78,30 @@ def frontier(points: list) -> list:
 
 
 def plot_tradeoff(groups, floor, reports):
-    fig = Figure(figsize=(9, 5), layout="constrained")
-    ax = fig.subplots()
-    for label, color, points, pick in groups:
+    fig = Figure(figsize=(11, 5), layout="constrained")
+    axes = fig.subplots(1, 2)
+    fig.suptitle("Payment approval vs fraud capture", fontsize=16, color="#193856", weight="bold")
+    left = min(floor - .025, min(g[-1]["approval_rate"] for g in groups) - .003)
+    for label, color, points, pick, blind in groups:
         edge = frontier(points)
-        ax.plot([p["approval_rate"] for p in edge], [p["fraud_dollar_capture"] for p in edge],
-                lw=2, color=color, label=label)
-        ax.scatter(pick["approval_rate"], pick["fraud_dollar_capture"], s=120,
-                   color=color, edgecolors="white", zorder=4)
-    ax.axvline(floor, color="#526579", ls="--", label="Approval floor")
-    ax.set(xlim=(floor - .03, 1.001), xlabel="Good payment approval",
-           ylabel="Fraud dollars captured", title="OOT policy frontier  |  Dots: maximum feasible net savings")
-    visible = [p["fraud_dollar_capture"] for _, _, group, _ in groups
-               for p in frontier(group) if p["approval_rate"] >= floor - .03]
-    ax.set_ylim(max(0, min(visible) - .03), min(1.01, max(visible) + .03))
-    for axis in (ax.xaxis, ax.yaxis):
-        axis.set_major_formatter(PercentFormatter(1, decimals=1))
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.grid(alpha=.15)
-    ax.legend(frameon=False, loc="lower left")
-    fig.savefig(reports / "tradeoff_curve.png", dpi=180)
+        axes[0].plot([p["approval_rate"] for p in edge], [p["fraud_dollar_capture"] for p in edge],
+                     lw=2, color=color, label=label)
+        for ax, pt in zip(axes, (pick, blind)):
+            ax.scatter(pt["approval_rate"], pt["fraud_dollar_capture"], s=115, color=color,
+                       label=f"{label}: {pt['fraud_dollar_capture']:.2%}" if ax == axes[1] else None,
+                       edgecolors="white", zorder=4)
+    for ax, title in zip(axes, ("Validation  /  select on mature labels", "Blind OOT  /  frozen thresholds")):
+        ax.axvline(floor, color="#526579", ls="--", label=f"Floor: {floor:.1%}")
+        ax.set(xlim=(left, 1.002), xlabel="Good payment approval", title=title)
+        for axis in (ax.xaxis, ax.yaxis):
+            axis.set_major_formatter(PercentFormatter(1, decimals=1))
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(alpha=.15)
+        ax.locator_params(axis="x", nbins=5)
+        ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -.16), fontsize=9)
+    axes[0].set_ylabel("Fraud dollars captured")
+    axes[1].margins(y=.35)
+    fig.savefig(reports / "tradeoff_curve.png", dpi=200)
 
 
 def export_tasks(db, reports, pick):
@@ -136,11 +152,18 @@ def simulate(db, reports: Path, params: Economics = Economics()) -> dict:
         return max((p for p in points if p["approval_rate"] >= params.min_approval),
                    key=lambda p: (p["net_saved_value"], p["approval_rate"]))
 
-    baseline, recommended = pick(hard), pick(stepped)
-    plot_tradeoff([("Hard block", "#d45732", hard, baseline),
-                   ("Step-up + block", "#007a77", stepped, recommended)],
+    base_val = pick(hard)
+    # A constant score may leave no feasible non-empty challenge tier.
+    step_val = pick(stepped) if any(p["meets_approval_floor"] for p in stepped) else base_val
+    blind = Portfolio(db.sql("""SELECT score, isFraud, TransactionAmt FROM oot_scored
+                                ORDER BY score, TransactionID""").df(), params)
+    baseline, recommended = [blind.evaluate(p["t_stepup"], p["t_block"]) for p in (base_val, step_val)]
+    plot_tradeoff([("Hard block", "#d45732", hard, base_val, baseline),
+                   ("Step-up + block", "#007a77", stepped, step_val, recommended)],
                   params.min_approval, reports)
-    summary = dict(parameters=params.model_dump(), hard_block=baseline, recommended=recommended,
+    summary = dict(parameters=params.model_dump(), selection_split="val_scored:label_mature",
+                   validation={"hard_block": base_val, "recommended": step_val},
+                   evaluation_split="oot_scored", hard_block=baseline, recommended=recommended,
                    task_count=export_tasks(db, reports, recommended))
     (reports / "strategy_summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False))
     return summary

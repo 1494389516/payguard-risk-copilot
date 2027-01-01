@@ -1,3 +1,4 @@
+from decimal import Decimal
 from types import SimpleNamespace
 
 import duckdb
@@ -5,6 +6,7 @@ import pytest
 
 from src.agent.copilot import EvidenceRegistry, live_choice
 from src.agent.tools import RiskTools
+from src.strategy_sim import Economics
 
 
 @pytest.fixture
@@ -45,16 +47,44 @@ def test_cte_limit_and_incremental_backtest(tools):
     query = "WITH c AS (SELECT * FROM oot_scored) SELECT count(*) AS n FROM c"
     assert tools.run_readonly_sql(query) == [{"n": 6}]
     result = tools.backtest_policy_rule("ProductCD = 'C'")
-    assert result == dict(hit_cnt=4, tp_cnt=2, fp_cnt=2, precision=.5,
-                          fraud_loss_saved=80, good_gmv_blocked=30, incremental_tp=1,
-                          incremental_fp=1, incremental_loss_saved=30, approval_rate_delta=-.25,
-                          combined_approval=.5)
+    expected = dict(hit_cnt=4, tp_cnt=2, fp_cnt=2, precision=.5,
+                    fraud_loss_saved=80, good_gmv_blocked=30, incremental_tp=1,
+                    incremental_fp=1, incremental_loss_saved=30, approval_rate_delta=-.25,
+                    combined_approval=.5)
+    assert {k: result[k] for k in expected} == expected
     stepped = RiskTools(tools.db, .8, .2, .12)
     assert stepped.backtest_policy_rule("ProductCD = 'C'")["combined_approval"] == pytest.approx(.47)
     assert tools.backtest_policy_rule("score > 0.99")["precision"] is None
     tools.db.execute("INSERT INTO oot_scored SELECT 'W',0,0,10 FROM range(500)")
     assert len(tools.run_readonly_sql("SELECT * FROM oot_scored LIMIT 300")) == 200
     assert len(tools.run_readonly_sql("SELECT * FROM oot_scored")) == 200
+
+
+def test_incremental_cashflow_with_fractional_amounts():
+    with duckdb.connect() as db:
+        db.execute("""CREATE TABLE oot_scored AS SELECT * FROM (VALUES
+            ('C', .8, 0, 999.99), ('C', .9, 1, 999.99),
+            ('C', .4, 0, 12.345), ('C', .7, 1, 20.005),
+            ('C', .2, 0, 30.123), ('C', .3, 1, 35.001),
+            ('W', .4, 0, 10), ('W', .1, 0, 10)
+        ) t(ProductCD, score, isFraud, TransactionAmt)""")
+        params = Economics(catch=.6, friction=.15, cost=.35, margin=.04)
+        result = RiskTools(db, .8, .4, economics=params).backtest_policy_rule("ProductCD='C'")
+        assert result["by_disposition"]["STEP_UP_CHALLENGE"]["txn_cnt"] == 2
+        assert result["incremental_blocked_good_txns"] == 2
+        assert result["expected_incremental_good_dropoffs"] == 1.85
+        assert result["expected_incremental_fraud_amt_saved"] == 43.003
+        assert result["stepup_fee_delta"] == -.7
+        assert result["expected_incremental_good_margin_lost"] == 1.62465
+        assert Decimal(str(result["expected_incremental_net_savings"])) == Decimal("42.07835")
+        assert Decimal(str(result["combined_good_approval_rate"])) == Decimal("0.37")
+        assert result["meets_approval_floor"] is False
+
+
+@pytest.mark.parametrize("args", [("not-a-day", 3, 1), ("2025-03-24", 32, 1), ("2025-03-24", 1, 31)])
+def test_ring_tool_bounds(tools, args):
+    with pytest.raises(ValueError):
+        tools.detect_fraud_rings(*args)
 
 
 def test_evidence_snapshots_do_not_alias():

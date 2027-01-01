@@ -5,7 +5,10 @@ import duckdb
 import lightgbm as lgb
 import numpy as np
 import pandas as pd
+from matplotlib.dates import AutoDateLocator, DateFormatter
 from matplotlib.figure import Figure
+from matplotlib.patches import Patch
+from matplotlib.ticker import PercentFormatter
 from sklearn.metrics import average_precision_score, roc_auc_score, roc_curve
 
 STATIC = """TransactionAmt ProductCD card1 card2 card3 card4 card5 card6 addr1 addr2
@@ -44,7 +47,40 @@ def evaluate(y: pd.Series, scores: np.ndarray) -> dict:
     }
 
 
-def psi_monitor(reference, scores, timestamps, reports: Path) -> dict:
+def plot_spikes(daily, reports):
+    fig = Figure(figsize=(11, 5.4), layout="constrained")
+    ax = fig.subplots()
+    right = ax.twinx()
+    blue, red, ink = "#237e83", "#c24d28", "#193856"
+    dates = daily.txn_date
+    ax.bar(dates, daily.fraud_rate, color=np.where(daily.is_anomaly_spike, red, blue), width=.68)
+    line, = right.plot(dates, daily.psi, "--o", color=ink, ms=4, lw=2, label="Trailing 3-day PSI")
+    for level in (.10, .25):
+        right.axhline(level, ls=":", color=ink, alpha=.55)
+    right.set_ylim(0, max(.30, daily.psi.max() * 1.24))
+    right.set_ylabel("Score PSI vs train", color=ink)
+    ax.set_ylim(0, daily.fraud_rate.max() * 1.28)
+    ax.set_ylabel("Daily fraud rate")
+    ax.set_xlim(dates.min() - pd.Timedelta(hours=14), dates.max() + pd.Timedelta(hours=14))
+    ax.yaxis.set_major_formatter(PercentFormatter(1, decimals=1))
+    ax.xaxis.set_major_locator(AutoDateLocator(minticks=5, maxticks=10))
+    ax.xaxis.set_major_formatter(DateFormatter("%b %d"))
+    for row in daily[daily.is_anomaly_spike].itertuples():
+        ax.annotate(row.txn_date.strftime("%m/%d"), (row.txn_date, row.fraud_rate),
+                    xytext=(0, 5), textcoords="offset points", ha="center",
+                    fontsize=9, color=red, rotation=90 if len(daily) > 20 else 0)
+    fig.suptitle("Stable global scores can hide local fraud spikes", x=.01,
+                 ha="left", color=ink, fontsize=16, weight="bold")
+    ax.legend(handles=[Patch(color=blue), Patch(color=red), line,
+                       right.lines[1]], labels=["Daily fraud rate", "Spike day", "Trailing 3-day PSI",
+                                                "PSI references: 0.10 / 0.25"],
+              loc="lower left", bbox_to_anchor=(0, 1), ncol=4, frameon=False)
+    for axis in (ax, right):
+        axis.spines["top"].set_visible(False)
+    fig.savefig(reports / "psi_vs_daily_spike.png", dpi=200)
+
+
+def psi_monitor(reference, scores, timestamps, daily, reports: Path) -> dict:
     cuts = np.unique(np.quantile(reference, np.arange(1, 10) / 10))
     # Tree scores often tie at the minimum; do not manufacture an empty first bin.
     cuts = cuts[cuts > reference.min()]
@@ -54,22 +90,33 @@ def psi_monitor(reference, scores, timestamps, reports: Path) -> dict:
         return (counts + .5) / (counts.sum() + .5 * len(counts))
 
     expected = distribution(reference)
-    buckets = {}
-    for start, values in pd.Series(scores, index=timestamps).resample("3D"):
-        if not len(values):
-            continue
+    def psi(values):
         actual = distribution(values)
-        buckets[str(start.date())] = float(np.sum((actual - expected) * np.log(actual / expected)))
-    fig = Figure(figsize=(8, 4), layout="constrained")
+        return float(np.sum((actual - expected) * np.log(actual / expected)))
+
+    series = pd.Series(scores, index=timestamps)
+    buckets = {str(start.date()): psi(values) for start, values in series.resample("3D") if len(values)}
+    daily["psi"] = [psi(series[(series.index >= day - pd.Timedelta(days=2)) &
+                               (series.index < day + pd.Timedelta(days=1))]) for day in daily.txn_date]
+    plot_spikes(daily, reports)
+    fig = Figure(figsize=(9, 4.4), layout="constrained")
     ax = fig.subplots()
-    ax.bar([d[5:] for d in buckets], list(buckets.values()), color="#147c77", width=.6)
-    ax.axhline(.25, ls="--", color="#cc5533", label="Review threshold (0.25)")
-    ax.set(title="Score drift | OOT vs training distribution",
-           xlabel="Three-day bucket starting (MM-DD)", ylabel="Population Stability Index")
+    bars = ax.bar(pd.to_datetime(list(buckets)), list(buckets.values()), color="#237e83", width=2)
+    if len(buckets) <= 12:
+        ax.set_xticks(pd.to_datetime(list(buckets)))
+        ax.bar_label(bars, fmt="%.4f", padding=4, color="#193856")
+    else:
+        ax.xaxis.set_major_locator(AutoDateLocator(maxticks=10))
+    ax.xaxis.set_major_formatter(DateFormatter("%b %d"))
+    ax.set_ylim(0, max(.11, max(buckets.values()) * 1.25))
+    ax.axhline(.10, ls="--", color="#c24d28", label="Review: 0.10")
+    ax.set(xlabel="Start of each non-overlapping 3-day OOT bucket", ylabel="Population Stability Index")
+    ax.set_title("Score drift relative to training", loc="left", weight="bold", pad=16)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False)
-    fig.savefig(reports / "psi_monitor.png", dpi=180)
-    return {"cuts": cuts.tolist(), "reference": expected.tolist(), "buckets": buckets}
+    ax.legend(frameon=False, loc="lower right", bbox_to_anchor=(1, 1))
+    fig.savefig(reports / "psi_monitor.png", dpi=200)
+    return {"cuts": cuts.tolist(), "reference": expected.tolist(), "buckets": buckets,
+            "rolling_3d": dict(zip(daily.txn_date.dt.strftime("%Y-%m-%d"), daily.psi))}
 
 
 def train_models(db: duckdb.DuckDBPyConnection, reports: Path, audit: dict) -> dict:
@@ -108,11 +155,18 @@ def train_models(db: duckdb.DuckDBPyConnection, reports: Path, audit: dict) -> d
     gain = model.booster_.feature_importance(importance_type="gain")
     metrics["top15_gain"] = dict(sorted(zip(features, gain.tolist()),
                                        key=lambda x: -x[1])[:15])
+    for split, part, predictions in (("val", val, val_scores), ("oot", oot, scores)):
+        values = pd.DataFrame({"TransactionID": part.TransactionID, "score": predictions})
+        if split == "val":
+            values["label_mature"] = part.txn_ts + DELAY <= oot.txn_ts.min()
+        db.register("predictions", values)
+        db.execute(f"""CREATE OR REPLACE TABLE {split}_scored AS
+                       SELECT * FROM dws_txn_features JOIN predictions USING (TransactionID)""")
+        db.unregister("predictions")
+    daily = db.sql("""SELECT txn_date, fraud_rate, is_anomaly_spike FROM ads_risk_daily_monitor
+                      WHERE txn_date >= (SELECT min(txn_ts)::DATE FROM oot_scored)
+                      ORDER BY txn_date""").df()
     metrics["psi"] = psi_monitor(model.predict_proba(matrix(train))[:, 1],
-                                 scores, oot.txn_ts, reports)
-    db.register("predictions", pd.DataFrame({"TransactionID": oot.TransactionID, "score": scores}))
-    db.execute("""CREATE OR REPLACE TABLE oot_scored AS
-                  SELECT f.*, p.score FROM dws_txn_features f JOIN predictions p USING (TransactionID)""")
-    db.unregister("predictions")
+                                 scores, oot.txn_ts, daily, reports)
     (reports / "model_metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False))
     return metrics

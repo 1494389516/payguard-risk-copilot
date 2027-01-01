@@ -13,7 +13,7 @@ def db():
             CREATE TABLE dwd_payment_txn AS
             SELECT id AS TransactionID, TIMESTAMP '2025-02-01' + dt * INTERVAL 1 SECOND AS txn_ts,
                    amount AS TransactionAmt, label AS isFraud, 'alice' AS uid, 'phone' AS device_key,
-                   1 AS card1, 'mail' AS P_emaildomain, 42 AS addr1
+                   1 AS card1, 'mail' AS P_emaildomain, 42 AS addr1, '42_mail' AS email_addr
             FROM (VALUES
               (1, -30*86400-1, 9, 1), (2, -30*86400, 9, 1),
               (3, -7*86400, 10, 1), (4, -7*86400+1, 20, 1),
@@ -42,7 +42,7 @@ def test_future_fraud_spike_cannot_change_history(db):
     db.execute("""
         INSERT INTO dwd_payment_txn
         SELECT 9+i, TIMESTAMP '2025-02-01' + (i+1)*INTERVAL 1 SECOND,
-               9000, 1, 'alice', 'phone', 100+i, 'mail', 42 FROM range(100) r(i)
+               9000, 1, 'alice', 'phone', 100+i, 'mail', 42, '42_mail' FROM range(100) r(i)
     """)
     execute_sql(db, "01_velocity_graph_feat.sql")
     assert db.sql(query).fetchall() == before
