@@ -36,6 +36,12 @@ def test_offline_pipeline(tmp_path, monkeypatch):
 
     summary = json.loads((reports / "strategy_summary.json").read_text())
     pick = summary["recommended"]
+    daily = summary["sensitivity"]
+    assert sum(day["net_delta"] for day in daily["days"]) == pytest.approx(
+        pick["net_saved_value"] - summary["hard_block"]["net_saved_value"])
+    assert sum(day["transactions"] for day in daily["days"]) == metrics["splits"]["oot"]["rows"]
+    graph_audit = json.loads((reports / "fraud_rings.json").read_text())
+    assert graph_audit["evaluation"]["coverage"] < graph_audit["unrestricted_time_baseline"]["coverage"]
     for key in ("hard_block", "recommended"):
         selected = summary["validation"][key]
         assert selected["approval_rate"] >= .985
@@ -64,6 +70,11 @@ def test_offline_pipeline(tmp_path, monkeypatch):
     evidence = trace["evidence_registry"]
     assert trace["recommended"]["result"]["approval_rate_delta"] >= -.005
     assert trace["recommended"]["result"]["meets_approval_floor"]
+    for item in evidence:
+        if item["tool"] == "backtest_policy_rule":
+            outcome = item["result"]
+            for key in ("txn_cnt", "hit_cnt", "tp_cnt", "fp_cnt", "expected_incremental_net_savings"):
+                assert outcome["incident"][key] + outcome["outside"][key] == pytest.approx(outcome[key])
     joint = evidence[3]["result"][0]
     assert (joint["ProductCD"], joint["card4"], joint["DeviceType"]) == ("C", "visa", "mobile")
     for dimension in ("ProductCD", "card4", "card6", "DeviceType", "amt_bucket"):

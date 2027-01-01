@@ -69,7 +69,8 @@ def test_sparse_csv_end_to_end(ieee_files):
 def test_transitive_links_are_typed_and_exclude_nulls():
     with duckdb.connect() as db:
         db.execute("""
-            CREATE TABLE oot_scored AS SELECT *, 'C' AS ProductCD, 'visa' AS card4,
+            CREATE TABLE oot_scored AS SELECT *, TIMESTAMP '2025-01-02' - TransactionID * INTERVAL 1 HOUR
+              AS txn_ts, 'C' AS ProductCD, 'visa' AS card4,
               'mobile' AS DeviceType, 45.125 AS TransactionAmt FROM (VALUES
                 (1, 'A',  'u1', 1, 'x',  1, .8),
                 (2, 'A',  'u2', 2, 'y',  1, .7),
@@ -84,3 +85,21 @@ def test_transitive_links_are_typed_and_exclude_nulls():
         assert (ring["ring_id"], ring["txn_cnt"], ring["distinct_cards"]) == ("R-1", 5, 4)
         assert ring["fraud_rate"] == .6 and ring["fraud_loss_amt"] == 135.375
         assert ring["avg_model_score"] == pytest.approx(.48)
+
+
+def test_temporal_edges_allow_chains_but_not_long_gaps():
+    with duckdb.connect() as db:
+        db.execute("""CREATE TABLE oot_scored AS
+            SELECT i AS TransactionID, 'shared' AS device_key, NULL AS uid, i AS card1,
+                   NULL AS email_addr, (i=1)::INT AS isFraud, 1 AS TransactionAmt, .3 AS score,
+                   'C' AS ProductCD, 'visa' AS card4, 'mobile' AS DeviceType,
+                   TIMESTAMP '2025-01-01' + i * INTERVAL 6 HOUR + (i>3)::INT * INTERVAL 1 SECOND AS txn_ts
+            FROM range(1,6) t(i)""")
+        assert detect_rings(db)["rings"] == []
+        assert detect_rings(db, link_hours=None)["rings"][0]["txn_cnt"] == 5
+        result = detect_rings(db, min_txns=3)
+        assert result["rings"][0]["span_seconds"] == 12 * 3600
+        assert result["evaluation"]["coverage"] == .6
+        assert result["evaluation"]["linked_fraud_rate"] == 1 / 3
+        with pytest.raises(ValueError):
+            detect_rings(db, link_hours=-1)

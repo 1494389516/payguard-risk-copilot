@@ -1,0 +1,3170 @@
+{
+  "window": "OOT",
+  "link_hours": 6.0,
+  "evaluation": {
+    "population": 12163,
+    "population_frauds": 693,
+    "components": 91,
+    "zero_fraud_components": 45,
+    "linked_txns": 775,
+    "linked_frauds": 451,
+    "coverage": 0.06371783277152018,
+    "linked_fraud_rate": 0.5819354838709677,
+    "fraud_recall": 0.6507936507936508
+  },
+  "min_txns": 5,
+  "max_key_txns": 50,
+  "max_fanout": 12,
+  "skipped_hubs": {
+    "device_key": 2,
+    "uid": 0,
+    "card1": 0,
+    "email_addr": 0
+  },
+  "notice": "\u5171\u4eab\u952e\u4ec5\u7528\u4e8e\u5173\u8054\u8c03\u67e5\uff0c\u4e0d\u80fd\u8bc1\u660e\u540c\u4e00\u81ea\u7136\u4eba\u3001\u6cd5\u5f8b\u8eab\u4efd\u6216\u5171\u540c\u6b3a\u8bc8\u3002",
+  "rings": [
+    {
+      "ring_id": "R-2987228",
+      "txn_cnt": 13,
+      "span_seconds": 7423,
+      "distinct_uids": 7,
+      "distinct_devices": 2,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 1355.22,
+      "scored_cnt": 13,
+      "avg_model_score": 0.08847151920509118,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_483",
+          "mobile_iOS Device_483"
+        ],
+        "uid": [
+          "8665_483_outlook.com",
+          "8661_483_icloud.com",
+          "8674_483_gmail.com"
+        ],
+        "card1": [
+          8665,
+          8661,
+          8674
+        ],
+        "email_addr": [
+          "483_icloud.com",
+          "483_gmail.com",
+          "483_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2999123",
+      "txn_cnt": 12,
+      "span_seconds": 1019,
+      "distinct_uids": 5,
+      "distinct_devices": 1,
+      "distinct_cards": 5,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 1292.27,
+      "scored_cnt": 12,
+      "avg_model_score": 0.07910034854329671,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_476"
+        ],
+        "uid": [
+          "8538_476_outlook.com",
+          "8522_476_hotmail.com",
+          "8532_476_yahoo.com"
+        ],
+        "card1": [
+          8538,
+          8522,
+          8532
+        ],
+        "email_addr": [
+          "476_hotmail.com",
+          "476_outlook.com",
+          "476_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2987222",
+      "txn_cnt": 14,
+      "span_seconds": 20327,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.8571428571428571,
+      "fraud_loss_amt": 1257.36,
+      "scored_cnt": 14,
+      "avg_model_score": 0.09197533447808019,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_306",
+          "desktop_Windows_306"
+        ],
+        "uid": [
+          "5126_306_hotmail.com",
+          "5132_306_yahoo.com",
+          "5120_306_gmail.com"
+        ],
+        "card1": [
+          5126,
+          5132,
+          5120
+        ],
+        "email_addr": [
+          "306_yahoo.com",
+          "306_hotmail.com",
+          "306_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2993427",
+      "txn_cnt": 12,
+      "span_seconds": 999,
+      "distinct_uids": 5,
+      "distinct_devices": 1,
+      "distinct_cards": 5,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 1184.35,
+      "scored_cnt": 12,
+      "avg_model_score": 0.04679247122713356,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_435"
+        ],
+        "uid": [
+          "7701_435_yahoo.com",
+          "7700_435_yahoo.com",
+          "7715_435_hotmail.com"
+        ],
+        "card1": [
+          7701,
+          7700,
+          7715
+        ],
+        "email_addr": [
+          "435_yahoo.com",
+          "435_hotmail.com",
+          "435_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3000327",
+      "txn_cnt": 13,
+      "span_seconds": 16286,
+      "distinct_uids": 9,
+      "distinct_devices": 2,
+      "distinct_cards": 9,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 1182.68,
+      "scored_cnt": 13,
+      "avg_model_score": 0.10924001512878581,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_466",
+          "desktop_Windows_466"
+        ],
+        "uid": [
+          "8333_466_icloud.com",
+          "8332_466_gmail.com",
+          "8328_466_icloud.com"
+        ],
+        "card1": [
+          8333,
+          8332,
+          8328
+        ],
+        "email_addr": [
+          "466_icloud.com",
+          "466_gmail.com",
+          "466_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2997945",
+      "txn_cnt": 12,
+      "span_seconds": 1016,
+      "distinct_uids": 7,
+      "distinct_devices": 1,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 1155.87,
+      "scored_cnt": 12,
+      "avg_model_score": 0.06788042647786934,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_436"
+        ],
+        "uid": [
+          "7736_436_icloud.com",
+          "7729_436_icloud.com",
+          "7722_436_yahoo.com"
+        ],
+        "card1": [
+          7736,
+          7729,
+          7722
+        ],
+        "email_addr": [
+          "436_icloud.com",
+          "436_yahoo.com",
+          "436_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2988356",
+      "txn_cnt": 13,
+      "span_seconds": 14287,
+      "distinct_uids": 8,
+      "distinct_devices": 2,
+      "distinct_cards": 8,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 1146.84,
+      "scored_cnt": 13,
+      "avg_model_score": 0.07131765772275564,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_531",
+          "mobile_Android/SM-G991_531"
+        ],
+        "uid": [
+          "9635_531_gmail.com",
+          "9623_531_outlook.com",
+          "9634_531_outlook.com"
+        ],
+        "card1": [
+          9635,
+          9623,
+          9634
+        ],
+        "email_addr": [
+          "531_gmail.com",
+          "531_outlook.com",
+          "531_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2987163",
+      "txn_cnt": 12,
+      "span_seconds": 1026,
+      "distinct_uids": 10,
+      "distinct_devices": 1,
+      "distinct_cards": 10,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 1080.93,
+      "scored_cnt": 12,
+      "avg_model_score": 0.10530799371969607,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_354"
+        ],
+        "uid": [
+          "6091_354_outlook.com",
+          "6089_354_gmail.com",
+          "6097_354_gmail.com"
+        ],
+        "card1": [
+          6091,
+          6089,
+          6097
+        ],
+        "email_addr": [
+          "354_gmail.com",
+          "354_outlook.com",
+          "354_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2991181",
+      "txn_cnt": 14,
+      "span_seconds": 32860,
+      "distinct_uids": 8,
+      "distinct_devices": 3,
+      "distinct_cards": 8,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.8571428571428571,
+      "fraud_loss_amt": 1079.7,
+      "scored_cnt": 14,
+      "avg_model_score": 0.07560665041450576,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_197",
+          "desktop_MacOS_197",
+          "desktop_Windows_197"
+        ],
+        "uid": [
+          "2947_197_icloud.com",
+          "2954_197_gmail.com",
+          "2953_197_gmail.com"
+        ],
+        "card1": [
+          2947,
+          2954,
+          2953
+        ],
+        "email_addr": [
+          "197_icloud.com",
+          "197_gmail.com",
+          "197_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2996950",
+      "txn_cnt": 13,
+      "span_seconds": 3978,
+      "distinct_uids": 7,
+      "distinct_devices": 2,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 1062.92,
+      "scored_cnt": 13,
+      "avg_model_score": 0.08500338363560353,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_359",
+          "desktop_Windows_359"
+        ],
+        "uid": [
+          "6194_359_outlook.com",
+          "6182_359_yahoo.com",
+          "6186_359_yahoo.com"
+        ],
+        "card1": [
+          6194,
+          6182,
+          6186
+        ],
+        "email_addr": [
+          "359_yahoo.com",
+          "359_outlook.com",
+          "359_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2991984",
+      "txn_cnt": 14,
+      "span_seconds": 42468,
+      "distinct_uids": 6,
+      "distinct_devices": 3,
+      "distinct_cards": 6,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.8571428571428571,
+      "fraud_loss_amt": 1058.17,
+      "scored_cnt": 14,
+      "avg_model_score": 0.07640965460005746,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_147",
+          "desktop_MacOS_147",
+          "mobile_Android/SM-G991_147"
+        ],
+        "uid": [
+          "1955_147_hotmail.com",
+          "1952_147_gmail.com",
+          "1957_147_icloud.com"
+        ],
+        "card1": [
+          1955,
+          1952,
+          1957
+        ],
+        "email_addr": [
+          "147_gmail.com",
+          "147_hotmail.com",
+          "147_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2994314",
+      "txn_cnt": 12,
+      "span_seconds": 968,
+      "distinct_uids": 7,
+      "distinct_devices": 1,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 1013.06,
+      "scored_cnt": 12,
+      "avg_model_score": 0.08782029271088165,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_356"
+        ],
+        "uid": [
+          "6125_356_icloud.com",
+          "6126_356_gmail.com",
+          "6127_356_icloud.com"
+        ],
+        "card1": [
+          6125,
+          6126,
+          6127
+        ],
+        "email_addr": [
+          "356_icloud.com",
+          "356_gmail.com",
+          "356_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3003497",
+      "txn_cnt": 5,
+      "span_seconds": 29969,
+      "distinct_uids": 4,
+      "distinct_devices": 3,
+      "distinct_cards": 4,
+      "fraud_cnt": 1,
+      "fraud_rate": 0.2,
+      "fraud_loss_amt": 1012.47,
+      "scored_cnt": 5,
+      "avg_model_score": 0.09698254681060503,
+      "dominant_slice": "R / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_301",
+          "desktop_Windows_301",
+          "mobile_iOS Device_301"
+        ],
+        "uid": [
+          "5031_301_yahoo.com",
+          "5033_301_yahoo.com",
+          "5032_301_icloud.com"
+        ],
+        "card1": [
+          5031,
+          5033,
+          5032
+        ],
+        "email_addr": [
+          "301_yahoo.com",
+          "301_icloud.com",
+          "301_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2988095",
+      "txn_cnt": 12,
+      "span_seconds": 964,
+      "distinct_uids": 7,
+      "distinct_devices": 1,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 1005.37,
+      "scored_cnt": 12,
+      "avg_model_score": 0.08460819310370064,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_175"
+        ],
+        "uid": [
+          "2500_175_yahoo.com",
+          "2501_175_yahoo.com",
+          "2518_175_icloud.com"
+        ],
+        "card1": [
+          2500,
+          2501,
+          2518
+        ],
+        "email_addr": [
+          "175_yahoo.com",
+          "175_icloud.com",
+          "175_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3012921",
+      "txn_cnt": 13,
+      "span_seconds": 13215,
+      "distinct_uids": 9,
+      "distinct_devices": 2,
+      "distinct_cards": 9,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 1004.74,
+      "scored_cnt": 13,
+      "avg_model_score": 0.08983142094446571,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_162",
+          "mobile_Android/SM-G991_162"
+        ],
+        "uid": [
+          "2250_162_yahoo.com",
+          "2251_162_yahoo.com",
+          "2258_162_outlook.com"
+        ],
+        "card1": [
+          2250,
+          2251,
+          2258
+        ],
+        "email_addr": [
+          "162_yahoo.com",
+          "162_gmail.com",
+          "162_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2989679",
+      "txn_cnt": 12,
+      "span_seconds": 1026,
+      "distinct_uids": 8,
+      "distinct_devices": 1,
+      "distinct_cards": 8,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 996.76,
+      "scored_cnt": 12,
+      "avg_model_score": 0.09720018689701042,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_169"
+        ],
+        "uid": [
+          "2397_169_yahoo.com",
+          "2380_169_outlook.com",
+          "2398_169_icloud.com"
+        ],
+        "card1": [
+          2397,
+          2380,
+          2398
+        ],
+        "email_addr": [
+          "169_yahoo.com",
+          "169_icloud.com",
+          "169_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2988278",
+      "txn_cnt": 12,
+      "span_seconds": 978,
+      "distinct_uids": 9,
+      "distinct_devices": 1,
+      "distinct_cards": 9,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 996.52,
+      "scored_cnt": 12,
+      "avg_model_score": 0.12140794748921019,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_109"
+        ],
+        "uid": [
+          "1198_109_icloud.com",
+          "1187_109_outlook.com",
+          "1186_109_outlook.com"
+        ],
+        "card1": [
+          1198,
+          1187,
+          1186
+        ],
+        "email_addr": [
+          "109_outlook.com",
+          "109_yahoo.com",
+          "109_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3006570",
+      "txn_cnt": 13,
+      "span_seconds": 5445,
+      "distinct_uids": 9,
+      "distinct_devices": 2,
+      "distinct_cards": 9,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 972.2,
+      "scored_cnt": 13,
+      "avg_model_score": 0.06411642181671665,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_113",
+          "mobile_Android/SM-G991_113"
+        ],
+        "uid": [
+          "1263_113_yahoo.com",
+          "1272_113_gmail.com",
+          "1271_113_gmail.com"
+        ],
+        "card1": [
+          1263,
+          1272,
+          1271
+        ],
+        "email_addr": [
+          "113_yahoo.com",
+          "113_gmail.com",
+          "113_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2987521",
+      "txn_cnt": 14,
+      "span_seconds": 19471,
+      "distinct_uids": 9,
+      "distinct_devices": 3,
+      "distinct_cards": 9,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.8571428571428571,
+      "fraud_loss_amt": 967.11,
+      "scored_cnt": 14,
+      "avg_model_score": 0.09278320097049117,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_539",
+          "desktop_Windows_539",
+          "desktop_MacOS_539"
+        ],
+        "uid": [
+          "9785_539_hotmail.com",
+          "9795_539_outlook.com",
+          "9799_539_outlook.com"
+        ],
+        "card1": [
+          9785,
+          9795,
+          9799
+        ],
+        "email_addr": [
+          "539_outlook.com",
+          "539_hotmail.com",
+          "539_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3007727",
+      "txn_cnt": 12,
+      "span_seconds": 995,
+      "distinct_uids": 7,
+      "distinct_devices": 1,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 942.52,
+      "scored_cnt": 12,
+      "avg_model_score": 0.08220173571735812,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_469"
+        ],
+        "uid": [
+          "8391_469_icloud.com",
+          "8399_469_yahoo.com",
+          "8392_469_icloud.com"
+        ],
+        "card1": [
+          8391,
+          8399,
+          8392
+        ],
+        "email_addr": [
+          "469_icloud.com",
+          "469_outlook.com",
+          "469_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2989626",
+      "txn_cnt": 12,
+      "span_seconds": 999,
+      "distinct_uids": 9,
+      "distinct_devices": 1,
+      "distinct_cards": 9,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 936.36,
+      "scored_cnt": 12,
+      "avg_model_score": 0.1088919027694304,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_296"
+        ],
+        "uid": [
+          "4929_296_outlook.com",
+          "4936_296_yahoo.com",
+          "4923_296_outlook.com"
+        ],
+        "card1": [
+          4929,
+          4936,
+          4923
+        ],
+        "email_addr": [
+          "296_outlook.com",
+          "296_yahoo.com",
+          "296_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2993833",
+      "txn_cnt": 12,
+      "span_seconds": 966,
+      "distinct_uids": 10,
+      "distinct_devices": 1,
+      "distinct_cards": 10,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 932.68,
+      "scored_cnt": 12,
+      "avg_model_score": 0.09307944288991588,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_438"
+        ],
+        "uid": [
+          "7776_438_outlook.com",
+          "7775_438_hotmail.com",
+          "7769_438_gmail.com"
+        ],
+        "card1": [
+          7776,
+          7775,
+          7769
+        ],
+        "email_addr": [
+          "438_outlook.com",
+          "438_hotmail.com",
+          "438_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2993568",
+      "txn_cnt": 13,
+      "span_seconds": 21864,
+      "distinct_uids": 7,
+      "distinct_devices": 2,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 922.31,
+      "scored_cnt": 13,
+      "avg_model_score": 0.07062966640631457,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_385",
+          "desktop_MacOS_385"
+        ],
+        "uid": [
+          "6706_385_yahoo.com",
+          "6704_385_gmail.com",
+          "6701_385_hotmail.com"
+        ],
+        "card1": [
+          6706,
+          6704,
+          6701
+        ],
+        "email_addr": [
+          "385_gmail.com",
+          "385_yahoo.com",
+          "385_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2989288",
+      "txn_cnt": 12,
+      "span_seconds": 976,
+      "distinct_uids": 4,
+      "distinct_devices": 1,
+      "distinct_cards": 4,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 883.42,
+      "scored_cnt": 12,
+      "avg_model_score": 0.0733750867442396,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_460"
+        ],
+        "uid": [
+          "8215_460_yahoo.com",
+          "8212_460_icloud.com",
+          "8216_460_yahoo.com"
+        ],
+        "card1": [
+          8215,
+          8212,
+          8216
+        ],
+        "email_addr": [
+          "460_yahoo.com",
+          "460_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3002953",
+      "txn_cnt": 12,
+      "span_seconds": 979,
+      "distinct_uids": 8,
+      "distinct_devices": 1,
+      "distinct_cards": 8,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 880.69,
+      "scored_cnt": 12,
+      "avg_model_score": 0.1117259141930705,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_129"
+        ],
+        "uid": [
+          "1597_129_gmail.com",
+          "1594_129_yahoo.com",
+          "1590_129_gmail.com"
+        ],
+        "card1": [
+          1597,
+          1594,
+          1590
+        ],
+        "email_addr": [
+          "129_gmail.com",
+          "129_yahoo.com",
+          "129_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2987632",
+      "txn_cnt": 13,
+      "span_seconds": 7838,
+      "distinct_uids": 8,
+      "distinct_devices": 2,
+      "distinct_cards": 8,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 862.71,
+      "scored_cnt": 13,
+      "avg_model_score": 0.07430355689287146,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_491",
+          "mobile_iOS Device_491"
+        ],
+        "uid": [
+          "8821_491_yahoo.com",
+          "8823_491_hotmail.com",
+          "8839_491_outlook.com"
+        ],
+        "card1": [
+          8821,
+          8823,
+          8839
+        ],
+        "email_addr": [
+          "491_hotmail.com",
+          "491_yahoo.com",
+          "491_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2988308",
+      "txn_cnt": 12,
+      "span_seconds": 939,
+      "distinct_uids": 6,
+      "distinct_devices": 1,
+      "distinct_cards": 6,
+      "fraud_cnt": 12,
+      "fraud_rate": 1.0,
+      "fraud_loss_amt": 837.25,
+      "scored_cnt": 12,
+      "avg_model_score": 0.10919961739247759,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_310"
+        ],
+        "uid": [
+          "5205_310_hotmail.com",
+          "5203_310_outlook.com",
+          "5211_310_outlook.com"
+        ],
+        "card1": [
+          5205,
+          5203,
+          5211
+        ],
+        "email_addr": [
+          "310_outlook.com",
+          "310_hotmail.com",
+          "310_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2991308",
+      "txn_cnt": 13,
+      "span_seconds": 12215,
+      "distinct_uids": 7,
+      "distinct_devices": 2,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 825.84,
+      "scored_cnt": 13,
+      "avg_model_score": 0.07884065497394045,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_155",
+          "desktop_MacOS_155"
+        ],
+        "uid": [
+          "2107_155_hotmail.com",
+          "2116_155_hotmail.com",
+          "2111_155_gmail.com"
+        ],
+        "card1": [
+          2107,
+          2116,
+          2111
+        ],
+        "email_addr": [
+          "155_hotmail.com",
+          "155_gmail.com",
+          "155_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2988631",
+      "txn_cnt": 13,
+      "span_seconds": 3497,
+      "distinct_uids": 9,
+      "distinct_devices": 2,
+      "distinct_cards": 9,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.9230769230769231,
+      "fraud_loss_amt": 805.85,
+      "scored_cnt": 13,
+      "avg_model_score": 0.12815929440812096,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_312",
+          "desktop_MacOS_312"
+        ],
+        "uid": [
+          "5251_312_outlook.com",
+          "5254_312_hotmail.com",
+          "5246_312_gmail.com"
+        ],
+        "card1": [
+          5251,
+          5254,
+          5246
+        ],
+        "email_addr": [
+          "312_outlook.com",
+          "312_hotmail.com",
+          "312_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3003097",
+      "txn_cnt": 14,
+      "span_seconds": 18262,
+      "distinct_uids": 7,
+      "distinct_devices": 3,
+      "distinct_cards": 7,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.8571428571428571,
+      "fraud_loss_amt": 802.56,
+      "scored_cnt": 14,
+      "avg_model_score": 0.06136157902710006,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_275",
+          "mobile_iOS Device_275",
+          "mobile_Android/SM-G991_275"
+        ],
+        "uid": [
+          "4501_275_gmail.com",
+          "4502_275_outlook.com",
+          "4510_275_gmail.com"
+        ],
+        "card1": [
+          4501,
+          4502,
+          4510
+        ],
+        "email_addr": [
+          "275_gmail.com",
+          "275_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2990813",
+      "txn_cnt": 14,
+      "span_seconds": 11257,
+      "distinct_uids": 9,
+      "distinct_devices": 2,
+      "distinct_cards": 9,
+      "fraud_cnt": 12,
+      "fraud_rate": 0.8571428571428571,
+      "fraud_loss_amt": 793.17,
+      "scored_cnt": 14,
+      "avg_model_score": 0.07525091697538308,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_CloudPhone_Emulator_v2_140",
+          "desktop_Windows_140"
+        ],
+        "uid": [
+          "1810_140_hotmail.com",
+          "1819_140_outlook.com",
+          "1806_140_hotmail.com"
+        ],
+        "card1": [
+          1810,
+          1819,
+          1806
+        ],
+        "email_addr": [
+          "140_hotmail.com",
+          "140_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2990227",
+      "txn_cnt": 12,
+      "span_seconds": 23239,
+      "distinct_uids": 2,
+      "distinct_devices": 1,
+      "distinct_cards": 2,
+      "fraud_cnt": 11,
+      "fraud_rate": 0.9166666666666666,
+      "fraud_loss_amt": 790.02,
+      "scored_cnt": 12,
+      "avg_model_score": 0.32939964340234834,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_251"
+        ],
+        "uid": [
+          "4031_251_gmail.com",
+          "4032_251_gmail.com"
+        ],
+        "card1": [
+          4031,
+          4032
+        ],
+        "email_addr": [
+          "251_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2990368",
+      "txn_cnt": 8,
+      "span_seconds": 70198,
+      "distinct_uids": 7,
+      "distinct_devices": 1,
+      "distinct_cards": 7,
+      "fraud_cnt": 7,
+      "fraud_rate": 0.875,
+      "fraud_loss_amt": 755.0,
+      "scored_cnt": 8,
+      "avg_model_score": 0.09709198816799881,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_121"
+        ],
+        "uid": [
+          "1432_121_outlook.com",
+          "1428_121_outlook.com",
+          "1435_121_hotmail.com"
+        ],
+        "card1": [
+          1432,
+          1428,
+          1435
+        ],
+        "email_addr": [
+          "121_outlook.com",
+          "121_hotmail.com",
+          "121_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2987213",
+      "txn_cnt": 7,
+      "span_seconds": 41104,
+      "distinct_uids": 6,
+      "distinct_devices": 3,
+      "distinct_cards": 6,
+      "fraud_cnt": 4,
+      "fraud_rate": 0.5714285714285714,
+      "fraud_loss_amt": 559.98,
+      "scored_cnt": 7,
+      "avg_model_score": 0.026087417506891388,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_370",
+          "desktop_MacOS_370",
+          "mobile_iOS Device_370"
+        ],
+        "uid": [
+          "6408_370_gmail.com",
+          "6413_370_outlook.com",
+          "6415_370_yahoo.com"
+        ],
+        "card1": [
+          6408,
+          6413,
+          6415
+        ],
+        "email_addr": [
+          "370_gmail.com",
+          "370_outlook.com",
+          "370_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2989080",
+      "txn_cnt": 10,
+      "span_seconds": 85418,
+      "distinct_uids": 9,
+      "distinct_devices": 3,
+      "distinct_cards": 9,
+      "fraud_cnt": 8,
+      "fraud_rate": 0.8,
+      "fraud_loss_amt": 554.54,
+      "scored_cnt": 10,
+      "avg_model_score": 0.09938726534396998,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_270",
+          "mobile_iOS Device_270",
+          "mobile_Android/SM-G991_270"
+        ],
+        "uid": [
+          "4415_270_outlook.com",
+          "4401_270_hotmail.com",
+          "4419_270_gmail.com"
+        ],
+        "card1": [
+          4415,
+          4401,
+          4419
+        ],
+        "email_addr": [
+          "270_outlook.com",
+          "270_gmail.com",
+          "270_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3005055",
+      "txn_cnt": 8,
+      "span_seconds": 44317,
+      "distinct_uids": 7,
+      "distinct_devices": 4,
+      "distinct_cards": 7,
+      "fraud_cnt": 5,
+      "fraud_rate": 0.625,
+      "fraud_loss_amt": 554.16,
+      "scored_cnt": 8,
+      "avg_model_score": 0.051362437263993706,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_197",
+          "desktop_MacOS_197",
+          "mobile_Android/SM-G991_197"
+        ],
+        "uid": [
+          "2954_197_gmail.com",
+          "2957_197_icloud.com",
+          "2948_197_outlook.com"
+        ],
+        "card1": [
+          2954,
+          2957,
+          2948
+        ],
+        "email_addr": [
+          "197_icloud.com",
+          "197_gmail.com",
+          "197_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3004698",
+      "txn_cnt": 9,
+      "span_seconds": 50892,
+      "distinct_uids": 8,
+      "distinct_devices": 2,
+      "distinct_cards": 8,
+      "fraud_cnt": 7,
+      "fraud_rate": 0.7777777777777778,
+      "fraud_loss_amt": 512.77,
+      "scored_cnt": 9,
+      "avg_model_score": 0.07567285244339374,
+      "dominant_slice": "H / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_242",
+          "desktop_MacOS_242"
+        ],
+        "uid": [
+          "3851_242_yahoo.com",
+          "3849_242_yahoo.com",
+          "3840_242_gmail.com"
+        ],
+        "card1": [
+          3851,
+          3849,
+          3840
+        ],
+        "email_addr": [
+          "242_yahoo.com",
+          "242_outlook.com",
+          "242_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2992644",
+      "txn_cnt": 8,
+      "span_seconds": 38014,
+      "distinct_uids": 8,
+      "distinct_devices": 2,
+      "distinct_cards": 8,
+      "fraud_cnt": 6,
+      "fraud_rate": 0.75,
+      "fraud_loss_amt": 487.91,
+      "scored_cnt": 8,
+      "avg_model_score": 0.08547506088012419,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_466",
+          "desktop_Windows_466"
+        ],
+        "uid": [
+          "8332_466_gmail.com",
+          "8325_466_yahoo.com",
+          "8328_466_icloud.com"
+        ],
+        "card1": [
+          8332,
+          8325,
+          8328
+        ],
+        "email_addr": [
+          "466_gmail.com",
+          "466_yahoo.com",
+          "466_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2993165",
+      "txn_cnt": 9,
+      "span_seconds": 8507,
+      "distinct_uids": 2,
+      "distinct_devices": 2,
+      "distinct_cards": 2,
+      "fraud_cnt": 8,
+      "fraud_rate": 0.8888888888888888,
+      "fraud_loss_amt": 466.2,
+      "scored_cnt": 9,
+      "avg_model_score": 0.3094478482357824,
+      "dominant_slice": "W / mastercard / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_374",
+          "mobile_Android/SM-G991_374"
+        ],
+        "uid": [
+          "6499_374_hotmail.com",
+          "6493_374_hotmail.com"
+        ],
+        "card1": [
+          6499,
+          6493
+        ],
+        "email_addr": [
+          "374_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3002483",
+      "txn_cnt": 6,
+      "span_seconds": 51584,
+      "distinct_uids": 6,
+      "distinct_devices": 1,
+      "distinct_cards": 6,
+      "fraud_cnt": 5,
+      "fraud_rate": 0.8333333333333334,
+      "fraud_loss_amt": 439.34,
+      "scored_cnt": 6,
+      "avg_model_score": 0.06786562786222985,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_195"
+        ],
+        "uid": [
+          "2912_195_yahoo.com",
+          "2916_195_icloud.com",
+          "2908_195_gmail.com"
+        ],
+        "card1": [
+          2912,
+          2916,
+          2908
+        ],
+        "email_addr": [
+          "195_yahoo.com",
+          "195_icloud.com",
+          "195_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2992866",
+      "txn_cnt": 12,
+      "span_seconds": 14424,
+      "distinct_uids": 2,
+      "distinct_devices": 1,
+      "distinct_cards": 2,
+      "fraud_cnt": 11,
+      "fraud_rate": 0.9166666666666666,
+      "fraud_loss_amt": 378.05,
+      "scored_cnt": 12,
+      "avg_model_score": 0.32982305770242987,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_298"
+        ],
+        "uid": [
+          "4973_298_yahoo.com",
+          "4979_298_outlook.com"
+        ],
+        "card1": [
+          4973,
+          4979
+        ],
+        "email_addr": [
+          "298_yahoo.com",
+          "298_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3004928",
+      "txn_cnt": 5,
+      "span_seconds": 23858,
+      "distinct_uids": 5,
+      "distinct_devices": 1,
+      "distinct_cards": 5,
+      "fraud_cnt": 4,
+      "fraud_rate": 0.8,
+      "fraud_loss_amt": 344.25,
+      "scored_cnt": 5,
+      "avg_model_score": 0.048410541609886656,
+      "dominant_slice": "R / mastercard / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_490"
+        ],
+        "uid": [
+          "8812_490_gmail.com",
+          "8802_490_gmail.com",
+          "8816_490_yahoo.com"
+        ],
+        "card1": [
+          8812,
+          8802,
+          8816
+        ],
+        "email_addr": [
+          "490_gmail.com",
+          "490_yahoo.com",
+          "490_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2995524",
+      "txn_cnt": 6,
+      "span_seconds": 3577,
+      "distinct_uids": 2,
+      "distinct_devices": 1,
+      "distinct_cards": 2,
+      "fraud_cnt": 5,
+      "fraud_rate": 0.8333333333333334,
+      "fraud_loss_amt": 333.34,
+      "scored_cnt": 6,
+      "avg_model_score": 0.08361351683771319,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_149"
+        ],
+        "uid": [
+          "1987_149_icloud.com",
+          "1993_149_outlook.com"
+        ],
+        "card1": [
+          1987,
+          1993
+        ],
+        "email_addr": [
+          "149_icloud.com",
+          "149_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2988150",
+      "txn_cnt": 15,
+      "span_seconds": 76981,
+      "distinct_uids": 7,
+      "distinct_devices": 2,
+      "distinct_cards": 7,
+      "fraud_cnt": 7,
+      "fraud_rate": 0.4666666666666667,
+      "fraud_loss_amt": 282.94,
+      "scored_cnt": 15,
+      "avg_model_score": 0.14218503711765726,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_464",
+          "mobile_Android/SM-G991_464"
+        ],
+        "uid": [
+          "8290_464_icloud.com",
+          "8295_464_icloud.com",
+          "8285_464_hotmail.com"
+        ],
+        "card1": [
+          8290,
+          8295,
+          8285
+        ],
+        "email_addr": [
+          "464_icloud.com",
+          "464_outlook.com",
+          "464_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3012345",
+      "txn_cnt": 5,
+      "span_seconds": 51590,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 1,
+      "fraud_rate": 0.2,
+      "fraud_loss_amt": 242.68,
+      "scored_cnt": 5,
+      "avg_model_score": 0.07929792096218584,
+      "dominant_slice": "H / mastercard / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_447",
+          "mobile_iOS Device_447"
+        ],
+        "uid": [
+          "7957_447_hotmail.com",
+          "7949_447_hotmail.com",
+          "7956_447_yahoo.com"
+        ],
+        "card1": [
+          7957,
+          7949,
+          7956
+        ],
+        "email_addr": [
+          "447_hotmail.com",
+          "447_yahoo.com",
+          "447_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3000384",
+      "txn_cnt": 5,
+      "span_seconds": 40517,
+      "distinct_uids": 3,
+      "distinct_devices": 2,
+      "distinct_cards": 3,
+      "fraud_cnt": 1,
+      "fraud_rate": 0.2,
+      "fraud_loss_amt": 122.8,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02091821985415586,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_366",
+          "desktop_MacOS_366"
+        ],
+        "uid": [
+          "6337_366_hotmail.com",
+          "6338_366_hotmail.com",
+          "6326_366_icloud.com"
+        ],
+        "card1": [
+          6337,
+          6338,
+          6326
+        ],
+        "email_addr": [
+          "366_hotmail.com",
+          "366_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2987154",
+      "txn_cnt": 6,
+      "span_seconds": 26665,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.04174954892943299,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_127",
+          "mobile_iOS Device_127"
+        ],
+        "uid": [
+          "1547_127_gmail.com",
+          "1550_127_gmail.com",
+          "1552_127_hotmail.com"
+        ],
+        "card1": [
+          1547,
+          1550,
+          1552
+        ],
+        "email_addr": [
+          "127_gmail.com",
+          "127_hotmail.com",
+          "127_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2987485",
+      "txn_cnt": 6,
+      "span_seconds": 30909,
+      "distinct_uids": 6,
+      "distinct_devices": 2,
+      "distinct_cards": 6,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.026753163491852125,
+      "dominant_slice": "H / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_474",
+          "desktop_MacOS_474"
+        ],
+        "uid": [
+          "8484_474_gmail.com",
+          "8486_474_gmail.com",
+          "8494_474_yahoo.com"
+        ],
+        "card1": [
+          8484,
+          8486,
+          8494
+        ],
+        "email_addr": [
+          "474_yahoo.com",
+          "474_gmail.com",
+          "474_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2987546",
+      "txn_cnt": 5,
+      "span_seconds": 19692,
+      "distinct_uids": 4,
+      "distinct_devices": 3,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02285940460310741,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_543",
+          "desktop_Windows_543",
+          "desktop_MacOS_543"
+        ],
+        "uid": [
+          "9861_543_hotmail.com",
+          "9872_543_icloud.com",
+          "9873_543_hotmail.com"
+        ],
+        "card1": [
+          9861,
+          9872,
+          9873
+        ],
+        "email_addr": [
+          "543_hotmail.com",
+          "543_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2988474",
+      "txn_cnt": 8,
+      "span_seconds": 61738,
+      "distinct_uids": 7,
+      "distinct_devices": 2,
+      "distinct_cards": 7,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 8,
+      "avg_model_score": 0.05612877586021135,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_268",
+          "desktop_Windows_268"
+        ],
+        "uid": [
+          "4361_268_hotmail.com",
+          "4369_268_gmail.com",
+          "4365_268_gmail.com"
+        ],
+        "card1": [
+          4361,
+          4369,
+          4365
+        ],
+        "email_addr": [
+          "268_gmail.com",
+          "268_hotmail.com",
+          "268_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2988560",
+      "txn_cnt": 5,
+      "span_seconds": 32473,
+      "distinct_uids": 4,
+      "distinct_devices": 2,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.023777024515818722,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_436",
+          "desktop_Windows_436"
+        ],
+        "uid": [
+          "7721_436_icloud.com",
+          "7730_436_outlook.com",
+          "7739_436_icloud.com"
+        ],
+        "card1": [
+          7721,
+          7730,
+          7739
+        ],
+        "email_addr": [
+          "436_icloud.com",
+          "436_outlook.com",
+          "436_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2989312",
+      "txn_cnt": 5,
+      "span_seconds": 49290,
+      "distinct_uids": 3,
+      "distinct_devices": 1,
+      "distinct_cards": 3,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02091821985415586,
+      "dominant_slice": "H / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_331"
+        ],
+        "uid": [
+          "5632_331_yahoo.com",
+          "5630_331_icloud.com",
+          "5621_331_icloud.com"
+        ],
+        "card1": [
+          5632,
+          5630,
+          5621
+        ],
+        "email_addr": [
+          "331_yahoo.com",
+          "331_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2990200",
+      "txn_cnt": 5,
+      "span_seconds": 28238,
+      "distinct_uids": 4,
+      "distinct_devices": 2,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02935208353593343,
+      "dominant_slice": "W / mastercard / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_436",
+          "desktop_MacOS_436"
+        ],
+        "uid": [
+          "7727_436_hotmail.com",
+          "7726_436_icloud.com",
+          "7730_436_outlook.com"
+        ],
+        "card1": [
+          7727,
+          7726,
+          7730
+        ],
+        "email_addr": [
+          "436_icloud.com",
+          "436_hotmail.com",
+          "436_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2990257",
+      "txn_cnt": 11,
+      "span_seconds": 13358,
+      "distinct_uids": 2,
+      "distinct_devices": 2,
+      "distinct_cards": 2,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 11,
+      "avg_model_score": 0.05139377650767108,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_110",
+          "desktop_Windows_110"
+        ],
+        "uid": [
+          "1211_110_gmail.com",
+          "1201_110_gmail.com"
+        ],
+        "card1": [
+          1211,
+          1201
+        ],
+        "email_addr": [
+          "110_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2990687",
+      "txn_cnt": 5,
+      "span_seconds": 14437,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.1085663354253645,
+      "dominant_slice": "S / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_344",
+          "mobile_iOS Device_344"
+        ],
+        "uid": [
+          "5890_344_gmail.com",
+          "5888_344_yahoo.com",
+          "5892_344_gmail.com"
+        ],
+        "card1": [
+          5890,
+          5888,
+          5892
+        ],
+        "email_addr": [
+          "344_gmail.com",
+          "344_yahoo.com",
+          "344_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2990761",
+      "txn_cnt": 5,
+      "span_seconds": 63227,
+      "distinct_uids": 4,
+      "distinct_devices": 2,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.020979565839592738,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_131",
+          "desktop_Windows_131"
+        ],
+        "uid": [
+          "1627_131_outlook.com",
+          "1639_131_yahoo.com",
+          "1620_131_outlook.com"
+        ],
+        "card1": [
+          1627,
+          1639,
+          1620
+        ],
+        "email_addr": [
+          "131_outlook.com",
+          "131_yahoo.com",
+          "131_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2990931",
+      "txn_cnt": 5,
+      "span_seconds": 31172,
+      "distinct_uids": 5,
+      "distinct_devices": 3,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02091821985415586,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_351",
+          "desktop_Windows_351",
+          "desktop_MacOS_351"
+        ],
+        "uid": [
+          "6030_351_outlook.com",
+          "6021_351_gmail.com",
+          "6020_351_gmail.com"
+        ],
+        "card1": [
+          6030,
+          6021,
+          6020
+        ],
+        "email_addr": [
+          "351_gmail.com",
+          "351_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2991552",
+      "txn_cnt": 6,
+      "span_seconds": 45246,
+      "distinct_uids": 6,
+      "distinct_devices": 1,
+      "distinct_cards": 6,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.0885544837215352,
+      "dominant_slice": "S / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_451"
+        ],
+        "uid": [
+          "8038_451_yahoo.com",
+          "8021_451_outlook.com",
+          "8037_451_outlook.com"
+        ],
+        "card1": [
+          8038,
+          8021,
+          8037
+        ],
+        "email_addr": [
+          "451_outlook.com",
+          "451_icloud.com",
+          "451_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2991845",
+      "txn_cnt": 5,
+      "span_seconds": 33318,
+      "distinct_uids": 5,
+      "distinct_devices": 3,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.021061261886248128,
+      "dominant_slice": "R / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_481",
+          "mobile_iOS Device_481",
+          "desktop_Windows_481"
+        ],
+        "uid": [
+          "8623_481_gmail.com",
+          "8630_481_icloud.com",
+          "8638_481_yahoo.com"
+        ],
+        "card1": [
+          8623,
+          8630,
+          8638
+        ],
+        "email_addr": [
+          "481_icloud.com",
+          "481_gmail.com",
+          "481_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2992485",
+      "txn_cnt": 6,
+      "span_seconds": 26085,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.02307049983465854,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_130",
+          "mobile_iOS Device_130"
+        ],
+        "uid": [
+          "1612_130_gmail.com",
+          "1610_130_yahoo.com",
+          "1614_130_icloud.com"
+        ],
+        "card1": [
+          1612,
+          1610,
+          1614
+        ],
+        "email_addr": [
+          "130_gmail.com",
+          "130_yahoo.com",
+          "130_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2994066",
+      "txn_cnt": 5,
+      "span_seconds": 27281,
+      "distinct_uids": 4,
+      "distinct_devices": 2,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.022129660227938837,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_280",
+          "desktop_MacOS_280"
+        ],
+        "uid": [
+          "4613_280_icloud.com",
+          "4602_280_gmail.com",
+          "4607_280_hotmail.com"
+        ],
+        "card1": [
+          4613,
+          4602,
+          4607
+        ],
+        "email_addr": [
+          "280_icloud.com",
+          "280_gmail.com",
+          "280_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2994078",
+      "txn_cnt": 5,
+      "span_seconds": 32442,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02760185540151181,
+      "dominant_slice": "H / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_381",
+          "mobile_Android/SM-G991_381"
+        ],
+        "uid": [
+          "6638_381_yahoo.com",
+          "6632_381_icloud.com",
+          "6627_381_outlook.com"
+        ],
+        "card1": [
+          6638,
+          6632,
+          6627
+        ],
+        "email_addr": [
+          "381_yahoo.com",
+          "381_icloud.com",
+          "381_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2994361",
+      "txn_cnt": 7,
+      "span_seconds": 46752,
+      "distinct_uids": 7,
+      "distinct_devices": 2,
+      "distinct_cards": 7,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 7,
+      "avg_model_score": 0.058066334730871694,
+      "dominant_slice": "H / american express / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_273",
+          "mobile_Android/SM-G991_273"
+        ],
+        "uid": [
+          "4474_273_icloud.com",
+          "4462_273_gmail.com",
+          "4461_273_gmail.com"
+        ],
+        "card1": [
+          4474,
+          4462,
+          4461
+        ],
+        "email_addr": [
+          "273_gmail.com",
+          "273_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2995120",
+      "txn_cnt": 6,
+      "span_seconds": 36005,
+      "distinct_uids": 6,
+      "distinct_devices": 2,
+      "distinct_cards": 6,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.08738119781507953,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_205",
+          "desktop_Windows_205"
+        ],
+        "uid": [
+          "3105_205_outlook.com",
+          "3103_205_yahoo.com",
+          "3109_205_yahoo.com"
+        ],
+        "card1": [
+          3105,
+          3103,
+          3109
+        ],
+        "email_addr": [
+          "205_outlook.com",
+          "205_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2995467",
+      "txn_cnt": 6,
+      "span_seconds": 58892,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.11061010949486383,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_454",
+          "desktop_Windows_454"
+        ],
+        "uid": [
+          "8096_454_yahoo.com",
+          "8086_454_hotmail.com",
+          "8081_454_gmail.com"
+        ],
+        "card1": [
+          8096,
+          8086,
+          8081
+        ],
+        "email_addr": [
+          "454_yahoo.com",
+          "454_gmail.com",
+          "454_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2995507",
+      "txn_cnt": 5,
+      "span_seconds": 11787,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.0212043039183404,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_255",
+          "mobile_iOS Device_255"
+        ],
+        "uid": [
+          "4101_255_outlook.com",
+          "4118_255_outlook.com",
+          "4108_255_hotmail.com"
+        ],
+        "card1": [
+          4101,
+          4118,
+          4108
+        ],
+        "email_addr": [
+          "255_outlook.com",
+          "255_yahoo.com",
+          "255_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2995849",
+      "txn_cnt": 5,
+      "span_seconds": 39246,
+      "distinct_uids": 5,
+      "distinct_devices": 1,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.07725510946384465,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_168"
+        ],
+        "uid": [
+          "2368_168_icloud.com",
+          "2364_168_gmail.com",
+          "2369_168_outlook.com"
+        ],
+        "card1": [
+          2368,
+          2364,
+          2369
+        ],
+        "email_addr": [
+          "168_icloud.com",
+          "168_gmail.com",
+          "168_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2996328",
+      "txn_cnt": 5,
+      "span_seconds": 27778,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.03474421392701621,
+      "dominant_slice": "R / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_382",
+          "desktop_Windows_382"
+        ],
+        "uid": [
+          "6652_382_gmail.com",
+          "6649_382_icloud.com",
+          "6651_382_gmail.com"
+        ],
+        "card1": [
+          6652,
+          6649,
+          6651
+        ],
+        "email_addr": [
+          "382_gmail.com",
+          "382_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2996335",
+      "txn_cnt": 7,
+      "span_seconds": 25705,
+      "distinct_uids": 7,
+      "distinct_devices": 3,
+      "distinct_cards": 7,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 7,
+      "avg_model_score": 0.11867618968957137,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_382",
+          "desktop_Windows_382",
+          "mobile_Android/SM-G991_382"
+        ],
+        "uid": [
+          "6655_382_outlook.com",
+          "6645_382_icloud.com",
+          "6650_382_yahoo.com"
+        ],
+        "card1": [
+          6655,
+          6645,
+          6650
+        ],
+        "email_addr": [
+          "382_outlook.com",
+          "382_icloud.com",
+          "382_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2997018",
+      "txn_cnt": 5,
+      "span_seconds": 37674,
+      "distinct_uids": 5,
+      "distinct_devices": 1,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.05242848243267824,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_266"
+        ],
+        "uid": [
+          "4326_266_hotmail.com",
+          "4334_266_yahoo.com",
+          "4330_266_hotmail.com"
+        ],
+        "card1": [
+          4326,
+          4334,
+          4330
+        ],
+        "email_addr": [
+          "266_hotmail.com",
+          "266_yahoo.com",
+          "266_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-2997631",
+      "txn_cnt": 11,
+      "span_seconds": 2820,
+      "distinct_uids": 2,
+      "distinct_devices": 1,
+      "distinct_cards": 2,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 11,
+      "avg_model_score": 0.09110286243509039,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_287"
+        ],
+        "uid": [
+          "4749_287_hotmail.com",
+          "4740_287_yahoo.com"
+        ],
+        "card1": [
+          4749,
+          4740
+        ],
+        "email_addr": [
+          "287_hotmail.com",
+          "287_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3002814",
+      "txn_cnt": 5,
+      "span_seconds": 55296,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.022806109263431133,
+      "dominant_slice": "R / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_242",
+          "desktop_Windows_242"
+        ],
+        "uid": [
+          "3845_242_yahoo.com",
+          "3846_242_icloud.com",
+          "3844_242_yahoo.com"
+        ],
+        "card1": [
+          3845,
+          3846,
+          3844
+        ],
+        "email_addr": [
+          "242_yahoo.com",
+          "242_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3003144",
+      "txn_cnt": 6,
+      "span_seconds": 67658,
+      "distinct_uids": 3,
+      "distinct_devices": 2,
+      "distinct_cards": 3,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.035751187331887764,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_112",
+          "desktop_MacOS_112"
+        ],
+        "uid": [
+          "1249_112_hotmail.com",
+          "1246_112_hotmail.com",
+          "1251_112_hotmail.com"
+        ],
+        "card1": [
+          1249,
+          1246,
+          1251
+        ],
+        "email_addr": [
+          "112_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3003194",
+      "txn_cnt": 5,
+      "span_seconds": 30250,
+      "distinct_uids": 5,
+      "distinct_devices": 3,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.03725182263826328,
+      "dominant_slice": "C / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_277",
+          "mobile_iOS Device_277",
+          "desktop_Windows_277"
+        ],
+        "uid": [
+          "4540_277_hotmail.com",
+          "4542_277_hotmail.com",
+          "4546_277_hotmail.com"
+        ],
+        "card1": [
+          4540,
+          4542,
+          4546
+        ],
+        "email_addr": [
+          "277_hotmail.com",
+          "277_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3003518",
+      "txn_cnt": 5,
+      "span_seconds": 29085,
+      "distinct_uids": 4,
+      "distinct_devices": 1,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.045589938068345305,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_475"
+        ],
+        "uid": [
+          "8509_475_gmail.com",
+          "8505_475_outlook.com",
+          "8518_475_outlook.com"
+        ],
+        "card1": [
+          8509,
+          8505,
+          8518
+        ],
+        "email_addr": [
+          "475_outlook.com",
+          "475_gmail.com",
+          "475_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3003931",
+      "txn_cnt": 5,
+      "span_seconds": 39803,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02091821985415586,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_241",
+          "mobile_iOS Device_241"
+        ],
+        "uid": [
+          "3839_241_yahoo.com",
+          "3820_241_yahoo.com",
+          "3822_241_hotmail.com"
+        ],
+        "card1": [
+          3839,
+          3820,
+          3822
+        ],
+        "email_addr": [
+          "241_yahoo.com",
+          "241_hotmail.com",
+          "241_icloud.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3004651",
+      "txn_cnt": 7,
+      "span_seconds": 40229,
+      "distinct_uids": 7,
+      "distinct_devices": 4,
+      "distinct_cards": 7,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 7,
+      "avg_model_score": 0.02153915854199864,
+      "dominant_slice": "W / mastercard / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_174",
+          "desktop_MacOS_174",
+          "mobile_iOS Device_174"
+        ],
+        "uid": [
+          "2489_174_hotmail.com",
+          "2492_174_hotmail.com",
+          "2495_174_icloud.com"
+        ],
+        "card1": [
+          2489,
+          2492,
+          2495
+        ],
+        "email_addr": [
+          "174_hotmail.com",
+          "174_icloud.com",
+          "174_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3006211",
+      "txn_cnt": 6,
+      "span_seconds": 31583,
+      "distinct_uids": 6,
+      "distinct_devices": 3,
+      "distinct_cards": 6,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.02091821985415586,
+      "dominant_slice": "C / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_520",
+          "mobile_Android/SM-G991_520",
+          "desktop_Windows_520"
+        ],
+        "uid": [
+          "9412_520_gmail.com",
+          "9401_520_yahoo.com",
+          "9418_520_yahoo.com"
+        ],
+        "card1": [
+          9412,
+          9401,
+          9418
+        ],
+        "email_addr": [
+          "520_yahoo.com",
+          "520_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3006310",
+      "txn_cnt": 8,
+      "span_seconds": 59523,
+      "distinct_uids": 8,
+      "distinct_devices": 2,
+      "distinct_cards": 8,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 8,
+      "avg_model_score": 0.056560930846175334,
+      "dominant_slice": "C / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_288",
+          "mobile_iOS Device_288"
+        ],
+        "uid": [
+          "4779_288_hotmail.com",
+          "4778_288_hotmail.com",
+          "4769_288_outlook.com"
+        ],
+        "card1": [
+          4779,
+          4778,
+          4769
+        ],
+        "email_addr": [
+          "288_hotmail.com",
+          "288_yahoo.com",
+          "288_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3006446",
+      "txn_cnt": 5,
+      "span_seconds": 39599,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02091821985415586,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_199",
+          "mobile_Android/SM-G991_199"
+        ],
+        "uid": [
+          "2995_199_icloud.com",
+          "2993_199_yahoo.com",
+          "2990_199_icloud.com"
+        ],
+        "card1": [
+          2995,
+          2993,
+          2990
+        ],
+        "email_addr": [
+          "199_icloud.com",
+          "199_yahoo.com",
+          "199_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3007704",
+      "txn_cnt": 5,
+      "span_seconds": 8400,
+      "distinct_uids": 5,
+      "distinct_devices": 1,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.12467910189567606,
+      "dominant_slice": "C / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_535"
+        ],
+        "uid": [
+          "9705_535_yahoo.com",
+          "9714_535_gmail.com",
+          "9709_535_hotmail.com"
+        ],
+        "card1": [
+          9705,
+          9714,
+          9709
+        ],
+        "email_addr": [
+          "535_gmail.com",
+          "535_yahoo.com",
+          "535_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3007765",
+      "txn_cnt": 6,
+      "span_seconds": 37010,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.0471767720029245,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_311",
+          "mobile_Android/SM-G991_311"
+        ],
+        "uid": [
+          "5232_311_hotmail.com",
+          "5226_311_outlook.com",
+          "5225_311_yahoo.com"
+        ],
+        "card1": [
+          5232,
+          5226,
+          5225
+        ],
+        "email_addr": [
+          "311_outlook.com",
+          "311_hotmail.com",
+          "311_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3009892",
+      "txn_cnt": 6,
+      "span_seconds": 44410,
+      "distinct_uids": 6,
+      "distinct_devices": 2,
+      "distinct_cards": 6,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 6,
+      "avg_model_score": 0.028557537520307985,
+      "dominant_slice": "W / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_322",
+          "desktop_Windows_322"
+        ],
+        "uid": [
+          "5444_322_icloud.com",
+          "5443_322_icloud.com",
+          "5455_322_yahoo.com"
+        ],
+        "card1": [
+          5444,
+          5443,
+          5455
+        ],
+        "email_addr": [
+          "322_icloud.com",
+          "322_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3010146",
+      "txn_cnt": 5,
+      "span_seconds": 43222,
+      "distinct_uids": 4,
+      "distinct_devices": 3,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02091821985415586,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_219",
+          "desktop_Windows_219",
+          "mobile_iOS Device_219"
+        ],
+        "uid": [
+          "3380_219_outlook.com",
+          "3399_219_outlook.com",
+          "3387_219_outlook.com"
+        ],
+        "card1": [
+          3380,
+          3399,
+          3387
+        ],
+        "email_addr": [
+          "219_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3012963",
+      "txn_cnt": 5,
+      "span_seconds": 43422,
+      "distinct_uids": 4,
+      "distinct_devices": 1,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.027653844533665057,
+      "dominant_slice": "S / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_139"
+        ],
+        "uid": [
+          "1785_139_hotmail.com",
+          "1799_139_hotmail.com",
+          "1794_139_icloud.com"
+        ],
+        "card1": [
+          1785,
+          1799,
+          1794
+        ],
+        "email_addr": [
+          "139_hotmail.com",
+          "139_icloud.com",
+          "139_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3013992",
+      "txn_cnt": 5,
+      "span_seconds": 21917,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02782742695618303,
+      "dominant_slice": "C / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_372",
+          "desktop_MacOS_372"
+        ],
+        "uid": [
+          "6456_372_outlook.com",
+          "6452_372_gmail.com",
+          "6454_372_yahoo.com"
+        ],
+        "card1": [
+          6456,
+          6452,
+          6454
+        ],
+        "email_addr": [
+          "372_gmail.com",
+          "372_yahoo.com",
+          "372_outlook.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3015087",
+      "txn_cnt": 5,
+      "span_seconds": 43876,
+      "distinct_uids": 4,
+      "distinct_devices": 2,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.055704674446370304,
+      "dominant_slice": "S / mastercard / mobile",
+      "sample_keys": {
+        "device_key": [
+          "desktop_MacOS_532",
+          "mobile_Android/SM-G991_532"
+        ],
+        "uid": [
+          "9650_532_gmail.com",
+          "9648_532_hotmail.com",
+          "9653_532_gmail.com"
+        ],
+        "card1": [
+          9650,
+          9648,
+          9653
+        ],
+        "email_addr": [
+          "532_gmail.com",
+          "532_hotmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3020231",
+      "txn_cnt": 5,
+      "span_seconds": 32516,
+      "distinct_uids": 3,
+      "distinct_devices": 3,
+      "distinct_cards": 3,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.023656899068706213,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_327",
+          "desktop_MacOS_327",
+          "desktop_Windows_327"
+        ],
+        "uid": [
+          "5553_327_gmail.com",
+          "5548_327_gmail.com",
+          "5554_327_gmail.com"
+        ],
+        "card1": [
+          5553,
+          5548,
+          5554
+        ],
+        "email_addr": [
+          "327_gmail.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3021788",
+      "txn_cnt": 9,
+      "span_seconds": 68507,
+      "distinct_uids": 9,
+      "distinct_devices": 2,
+      "distinct_cards": 9,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 9,
+      "avg_model_score": 0.08062116389762596,
+      "dominant_slice": "W / visa / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_iOS Device_152",
+          "desktop_Windows_152"
+        ],
+        "uid": [
+          "2057_152_gmail.com",
+          "2043_152_outlook.com",
+          "2049_152_gmail.com"
+        ],
+        "card1": [
+          2057,
+          2043,
+          2049
+        ],
+        "email_addr": [
+          "152_gmail.com",
+          "152_hotmail.com",
+          "152_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3031571",
+      "txn_cnt": 5,
+      "span_seconds": 22981,
+      "distinct_uids": 4,
+      "distinct_devices": 3,
+      "distinct_cards": 4,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.02946844612573669,
+      "dominant_slice": "W / discover / mobile",
+      "sample_keys": {
+        "device_key": [
+          "mobile_Android/SM-G991_326",
+          "desktop_MacOS_326",
+          "desktop_Windows_326"
+        ],
+        "uid": [
+          "5520_326_yahoo.com",
+          "5535_326_icloud.com",
+          "5526_326_icloud.com"
+        ],
+        "card1": [
+          5520,
+          5535,
+          5526
+        ],
+        "email_addr": [
+          "326_icloud.com",
+          "326_yahoo.com"
+        ]
+      }
+    },
+    {
+      "ring_id": "R-3038806",
+      "txn_cnt": 5,
+      "span_seconds": 21411,
+      "distinct_uids": 5,
+      "distinct_devices": 2,
+      "distinct_cards": 5,
+      "fraud_cnt": 0,
+      "fraud_rate": 0.0,
+      "fraud_loss_amt": 0.0,
+      "scored_cnt": 5,
+      "avg_model_score": 0.021408625634990384,
+      "dominant_slice": "W / visa / desktop",
+      "sample_keys": {
+        "device_key": [
+          "desktop_Windows_307",
+          "mobile_iOS Device_307"
+        ],
+        "uid": [
+          "5157_307_yahoo.com",
+          "5158_307_gmail.com",
+          "5152_307_hotmail.com"
+        ],
+        "card1": [
+          5157,
+          5158,
+          5152
+        ],
+        "email_addr": [
+          "307_yahoo.com",
+          "307_gmail.com",
+          "307_hotmail.com"
+        ]
+      }
+    }
+  ],
+  "unrestricted_time_baseline": {
+    "population": 12163,
+    "population_frauds": 693,
+    "components": 454,
+    "zero_fraud_components": 308,
+    "linked_txns": 12117,
+    "linked_frauds": 692,
+    "coverage": 0.9962180383129162,
+    "linked_fraud_rate": 0.0571098456713708,
+    "fraud_recall": 0.9985569985569985
+  }
+}

@@ -1,5 +1,5 @@
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Annotated, Literal
 
@@ -121,7 +121,10 @@ class RiskTools:
             )
             SELECT *, loss - baseline_loss AS loss_delta, rate / nullif(baseline_rate, 0) AS rate_lift,
                    100 * (loss - baseline_loss) /
-                     nullif(sum(loss - baseline_loss) OVER (PARTITION BY dim), 0) AS contribution_pct
+                     nullif(sum(loss - baseline_loss) OVER (
+                         PARTITION BY dim ORDER BY category
+                         ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+                     ), 0) AS contribution_pct
             FROM totals ORDER BY loss_delta DESC, dim, category
         """, {"day": date.fromisoformat(target_date), "days": baseline_days})
 
@@ -161,35 +164,61 @@ class RiskTools:
     @validate_call
     def backtest_policy_rule(
         self, where_clause: str, eval_split: Literal["oot"] = "oot",
-        current_t_block: Annotated[float, Field(ge=0, le=1)] | None = None
+        current_t_block: Annotated[float, Field(ge=0, le=1)] | None = None,
+        incident_date: str | None = None,
     ) -> dict:
         predicate = guarded_sql(where_clause, rule=True)
         block = self.t_block if current_t_block is None else current_t_block
+        result = self._replay(predicate, block)
+        if incident_date is None:
+            return result
+        # Isolate the contiguous run of alerts containing the investigated date.
+        start = end = date.fromisoformat(incident_date)
+        alerts = {row[0] for row in self.db.execute(
+            "SELECT txn_date FROM ads_risk_daily_monitor WHERE is_anomaly_spike"
+        ).fetchall()}
+        if start not in alerts:
+            raise ValueError("Expected a detected spike date")
+        day = timedelta(days=1)
+        while start - day in alerts:
+            start -= day
+        while end + day in alerts:
+            end += day
+        result["incident_window"] = [start.isoformat(), end.isoformat()]
+        for name, condition in (("incident", "BETWEEN"), ("outside", "NOT BETWEEN")):
+            period = self._replay(predicate, block, f"WHERE txn_ts::DATE {condition} ? AND ?", [start, end])
+            result[name] = {key: period[key] for key in (
+                "hit_cnt", "tp_cnt", "fp_cnt", "precision", "expected_incremental_net_savings",
+                "expected_incremental_good_dropoffs", "txn_cnt",
+            )}
+        return result
+
+    def _replay(self, predicate, block, date_filter="", dates=()):
         rows = self.db.execute(f"""
             WITH labeled AS (
                 SELECT isFraud, TransactionAmt::DECIMAL(18,3) AS amount, ({predicate}) AS hit,
                        CASE WHEN score >= ? THEN 'AUTO_DECLINE'
                             WHEN score >= ? THEN 'STEP_UP_CHALLENGE'
                             ELSE 'AUTO_APPROVE' END AS tier
-                FROM oot_scored
+                FROM oot_scored {date_filter}
             )
-            SELECT tier, count(*) FILTER (WHERE isFraud=0),
+            SELECT tier, count(*), count(*) FILTER (WHERE isFraud=0),
                    count(*) FILTER (WHERE hit AND isFraud=0),
                    count(*) FILTER (WHERE hit AND isFraud=1),
                    sum(if(hit AND isFraud=0, amount, 0)),
                    sum(if(hit AND isFraud=1, amount, 0))
             FROM labeled GROUP BY tier
-        """, [block, self.t_stepup]).fetchall()
+        """, [block, self.t_stepup, *dates]).fetchall()
         tiers = ("AUTO_APPROVE", "STEP_UP_CHALLENGE", "AUTO_DECLINE")
         totals = dict.fromkeys(tiers, 0)
         matched = {tier: dict(txn_cnt=0, good_cnt=0, fraud_cnt=0, good_gmv=0, fraud_amt=0)
                    for tier in tiers}
-        for tier, good, fp, tp, gmv, loss in rows:
+        for tier, _, good, fp, tp, gmv, loss in rows:
             totals[tier] = good
             matched[tier] = dict(txn_cnt=fp + tp, good_cnt=fp, fraud_cnt=tp,
                                  good_gmv=gmv, fraud_amt=loss)
         good = sum(totals.values())
-        if not good:
+        if not good and not date_filter:
             raise ValueError("An approval rate requires good transactions")
         approve, step, decline = (matched[tier] for tier in tiers)
         p = self.economics
@@ -201,12 +230,13 @@ class RiskTools:
         lost = (approve["good_gmv"] + step["good_gmv"] * (1 - friction)) * margin
         fees = -step["txn_cnt"] * cost
         before = totals["AUTO_APPROVE"] + totals["STEP_UP_CHALLENGE"] * (1 - friction)
-        combined = (before - drops) / good
+        combined = (before - drops) / good if good else None
         inc_tp = approve["fraud_cnt"] + step["fraud_cnt"]
         inc_fp = approve["good_cnt"] + step["good_cnt"]
         inc_amt = approve["fraud_amt"] + step["fraud_amt"]
         tp, fp = inc_tp + decline["fraud_cnt"], inc_fp + decline["good_cnt"]
         return json_value(dict(
+            txn_cnt=sum(row[1] for row in rows),
             hit_cnt=tp + fp, tp_cnt=tp, fp_cnt=fp, precision=tp / (tp + fp) if tp + fp else None,
             fraud_loss_saved=inc_amt + decline["fraud_amt"],
             good_gmv_blocked=sum(t["good_gmv"] for t in matched.values()),
@@ -216,7 +246,7 @@ class RiskTools:
             expected_incremental_good_margin_lost=lost, stepup_fee_delta=fees,
             expected_incremental_net_savings=saved - lost - fees,
             good_txns=good, baseline_expected_approved=before,
-            approval_rate_delta=-drops / good, combined_approval=combined,
-            combined_good_approval_rate=combined, meets_approval_floor=combined >= floor,
+            approval_rate_delta=-drops / good if good else None, combined_approval=combined,
+            combined_good_approval_rate=combined, meets_approval_floor=combined is not None and combined >= floor,
             economics=p.model_dump(),
         ))
