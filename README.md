@@ -1,9 +1,5 @@
 # payguard-risk-copilot
 
-> **文档类型**：工程说明与策略实验报告\
-> **创建时间**：2027-01-01\
-> **主题**：支付反欺诈建模、决策回放与异常归因
-
 用同一批交易回答三个问题：支付时能看到哪些历史信号？在好单通过率约束下，哪些交易值得验证？异常发生后，新规则能多拦多少欺诈，又会误伤多少好单？
 
 ```text
@@ -100,30 +96,5 @@ AND dev_distinct_cards_24h >= 2
 ```
 
 这条候选在全 OOT 相对已有硬拒绝新增 146 笔真阳性、38 笔误伤，对应欺诈金额 $12,269.78。该金额未扣除验证环节已拦截的部分。新增误伤占全部好单的 0.337%，符合单规则 0.5% 预算；但叠加三档策略后好单通过率只有 **98.212%**，低于组合下限。建议仅做影子验证，重选组合阈值后再评估。
-
-## 证据与产物
-
-| `reports/` 产物 | 用途 |
-|---|---|
-| `model_metrics.json`、`psi_monitor.png` | 数据审计、时间边界、消融、增益排名、稳定性 |
-| `strategy_summary.json`、`tradeoff_curve.png` | 成本参数、最优点、策略前沿 |
-| `investigation_tasks.jsonl` | 金额最高的 20 笔灰区交易和全部 13 个异常日；逐条通过 `schemas/investigation_task_v1.json` 校验 |
-| `agent_trace.json`、`sample_incident_report.md` | 工具参数、结果快照、候选选择及中文报告 |
-
-调查连接以只读方式打开，并关闭外部访问。查询经过 SQL AST 白名单校验，最多返回 200 行；规则仅允许指定字段与字面量比较，禁止引用 `isFraud`。工具结果写入不可变快照。校验器从落盘证据重建整份报告并逐字符比对，因此能发现数字换位、改写或额外插入。校验保证报告与给定证据一致，不证明原始数据正确，也不防止报告和证据被同时改写。
-
-```bash
-python - <<'PY'
-import json
-from pathlib import Path
-from src.agent.copilot import verify_report_numbers
-
-reports = Path("reports")
-trace = json.loads((reports / "agent_trace.json").read_text())
-report = (reports / "sample_incident_report.md").read_text()
-assert verify_report_numbers(report, trace["evidence_registry"])
-print("Evidence verified")
-PY
-```
 
 本机验证：默认完整命令墙钟时间 2.258 秒，`pytest -q` 为 33 passed。CSV 路径使用临时兼容样本测试；未使用 Kaggle 全量数据或向在线模型发请求。
