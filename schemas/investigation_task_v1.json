@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PayGuard investigation task v1",
+  "type": "object",
+  "required": ["version", "task_id", "type", "txn_date"],
+  "properties": {
+    "version": {"const": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "txn_date": {"type": "string", "format": "date"}
+  },
+  "oneOf": [
+    {
+      "required": ["TransactionID", "amount", "score", "signals"],
+      "properties": {
+        "type": {"const": "STEP_UP_CHALLENGE"},
+        "TransactionID": {"type": "integer"},
+        "amount": {"type": "number", "exclusiveMinimum": 0},
+        "score": {"type": "number", "minimum": 0, "maximum": 1},
+        "signals": {
+          "type": "array", "maxItems": 3, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    {
+      "required": ["fraud_cnt", "fraud_rate", "fraud_loss_amt", "fraud_rate_zscore"],
+      "properties": {
+        "type": {"const": "DAILY_ANOMALY_SPIKE"},
+        "fraud_cnt": {"type": "integer", "minimum": 0},
+        "fraud_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "fraud_loss_amt": {"type": "number", "minimum": 0},
+        "fraud_rate_zscore": {"type": ["number", "null"]}
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}
